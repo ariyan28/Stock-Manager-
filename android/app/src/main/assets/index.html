@@ -152,15 +152,6 @@ body{
   width:56px;border:1px solid #dbe2e0;border-radius:7px;padding:3px 6px;font-size:12px;font-weight:700;color:var(--ink);background:#fff;
 }
 
-.user-pill{
-  display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:999px;
-  border:1px solid var(--line);background:var(--surface-2);font-size:12px;
-}
-.user-avatar{
-  width:28px;height:28px;border-radius:50%;background:#146c5c;color:#fff;
-  display:grid;place-items:center;font-weight:800;font-size:12px;
-}
-
 .content-wrap{padding:18px 22px 52px;max-width:1380px;width:100%;margin:0 auto}
 .page{display:none}
 .page.active{display:block}
@@ -336,16 +327,16 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
           <div class="side-mark">S</div>
           <span class="side-name">Stockly</span>
         </div>
-        <button type="button" id="closeDrawerBtn" style="background:rgba(255,255,255,.1);color:#fff;padding:5px 8px;font-size:12px">✕</button>
+        <button type="button" id="closeDrawerBtn" onclick="closeMenuDrawer()" ontouchstart="closeMenuDrawer()" style="background:rgba(255,255,255,.1);color:#fff;padding:5px 8px;font-size:12px">✕</button>
       </div>
 
       <div class="side-group-label">Menu</div>
       <nav class="side-nav" id="navTabs">
-        <button type="button" class="nav-btn active" data-page="dashboard"><span>⊞</span><span>Overview</span></button>
-        <button type="button" class="nav-btn" data-page="stock"><span>📦</span><span>Daily Stock</span></button>
-        <button type="button" class="nav-btn" data-page="purdmg"><span>📥</span><span>Purchase &amp; Damage</span></button>
-        <button type="button" class="nav-btn" data-page="ledger"><span>📒</span><span>Memo Due Ledger</span></button>
-        <button type="button" class="nav-btn" data-page="report"><span>🧾</span><span>Sales &amp; Backup</span></button>
+        <button type="button" class="nav-btn active" data-page="dashboard" onclick="openPage('dashboard')" ontouchstart="openPage('dashboard')"><span>⊞</span><span>Overview</span></button>
+        <button type="button" class="nav-btn" data-page="stock" onclick="openPage('stock')" ontouchstart="openPage('stock')"><span>📦</span><span>Daily Stock</span></button>
+        <button type="button" class="nav-btn" data-page="purdmg" onclick="openPage('purdmg')" ontouchstart="openPage('purdmg')"><span>📥</span><span>Purchase &amp; Damage</span></button>
+        <button type="button" class="nav-btn" data-page="ledger" onclick="openPage('ledger')" ontouchstart="openPage('ledger')"><span>📒</span><span>Memo Due Ledger</span></button>
+        <button type="button" class="nav-btn" data-page="report" onclick="openPage('report')" ontouchstart="openPage('report')"><span>🧾</span><span>Sales &amp; Backup</span></button>
       </nav>
 
       <div class="side-promo">
@@ -366,7 +357,7 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
   <div class="main-col">
     <header class="topbar">
       <div class="topbar-left">
-        <button type="button" class="drawer-toggle" id="openDrawerBtn" aria-label="Toggle Menu">☰</button>
+        <button type="button" class="drawer-toggle" id="openDrawerBtn" aria-label="Toggle Menu" onclick="toggleMenuDrawer()" ontouchstart="toggleMenuDrawer()">☰</button>
         <div>
           <h1 class="page-heading">Stock &amp; Memo Manager</h1>
           <p class="page-sub">Let's check your store stock, sales &amp; memos today</p>
@@ -749,6 +740,7 @@ let activePage=state.activePage || 'dashboard';
 let ledgerPartyFilter='due';
 let ledgerTxFilter='all';
 let selectedPartyFilter='';
+let lastTouchTime=0;
 
 function load(){
   try{
@@ -803,23 +795,37 @@ function currentDate(){return $('date').value||today}
 function switchPage(page, shouldSave=true){
   activePage=page;
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
+  document.querySelectorAll('.page').forEach(p=>{
+    const match=p.id==='page-'+page;
+    p.classList.toggle('active',match);
+    p.style.display=match?'block':'none';
+  });
   if(page==='dashboard'){
     drawChart(ensureDay(currentDate()),Math.max(0,val($('lowLimit').value)));
   }
   if(shouldSave) save();
 }
 
-document.addEventListener('click',e=>{
-  const btn=e.target.closest('.nav-btn');
-  if(btn && btn.dataset.page){
-    e.preventDefault();
-    switchPage(btn.dataset.page,true);
-    if($('sidebar') && window.innerWidth<=920){
-      $('sidebar').classList.remove('open');
-    }
+window.toggleMenuDrawer=function(){
+  const sb=document.getElementById('sidebar');
+  if(sb) sb.classList.toggle('open');
+};
+
+window.closeMenuDrawer=function(){
+  const sb=document.getElementById('sidebar');
+  if(sb) sb.classList.remove('open');
+};
+
+window.openPage=function(pageName){
+  const now=Date.now();
+  if(now - lastTouchTime < 350 && window.__lastTouchPage === pageName){
+    return;
   }
-});
+  lastTouchTime=now;
+  window.__lastTouchPage=pageName;
+  switchPage(pageName,true);
+  closeMenuDrawer();
+};
 
 function findPreviousClosingForProduct(targetDate, pid){
   const sortedDates=Object.keys(state.days).sort();
@@ -1215,7 +1221,7 @@ function drawChart(dayData, limit){
 
     ctx.fillStyle=isLow?'#ef4444':'#146c5c';
     ctx.beginPath();
-    ctx.roundRect(x,y,barW,bh,[5,5,0,0]);
+    ctx.rect(x,y,barW,bh);
     ctx.fill();
 
     if(it.closing>0){
@@ -1803,26 +1809,6 @@ function download(name,data,type){
   URL.revokeObjectURL(u);
 }
 
-const openBtn=$('openDrawerBtn');
-const closeBtn=$('closeDrawerBtn');
-const sideEl=$('sidebar');
-
-if(openBtn && sideEl){
-  openBtn.addEventListener('click',e=>{
-    e.preventDefault();
-    e.stopPropagation();
-    sideEl.classList.toggle('open');
-  });
-}
-
-if(closeBtn && sideEl){
-  closeBtn.addEventListener('click',e=>{
-    e.preventDefault();
-    e.stopPropagation();
-    sideEl.classList.remove('open');
-  });
-}
-
 if($('sideAddProductBtn')){
   $('sideAddProductBtn').onclick=()=>{$('add').click()};
 }
@@ -1830,15 +1816,22 @@ if($('sideExportBtn')){
   $('sideExportBtn').onclick=()=>{$('export').click()};
 }
 
-if(sideEl){
-  sideEl.addEventListener('click',e=>{
-    e.stopPropagation();
-  });
-}
+document.addEventListener('click',e=>{
+  const navBtn=e.target.closest('.nav-btn');
+  if(navBtn && navBtn.dataset.page){
+    e.preventDefault();
+    openPage(navBtn.dataset.page);
+    return;
+  }
 
-document.addEventListener('click',()=>{
-  if(sideEl && window.innerWidth<=920){
-    sideEl.classList.remove('open');
+  const sb=document.getElementById('sidebar');
+  if(
+    sb &&
+    sb.classList.contains('open') &&
+    !e.target.closest('#sidebar') &&
+    !e.target.closest('#openDrawerBtn')
+  ){
+    sb.classList.remove('open');
   }
 });
 

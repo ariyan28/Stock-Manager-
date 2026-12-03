@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <meta name="theme-color" content="#102a43">
 <title>Stock Manager Pro — Modern UI</title>
 <style>
@@ -46,7 +46,6 @@ body{
   min-height:100vh;
 }
 
-/* Left Sidebar */
 .sidebar{
   background:var(--sidebar);
   color:#d9e7e4;
@@ -110,7 +109,6 @@ body{
 }
 .side-mini-btn:hover{background:var(--sidebar-hover);color:#fff}
 
-/* Main Content */
 .main-col{min-width:0;display:flex;flex-direction:column}
 
 .topbar{
@@ -153,10 +151,9 @@ body{
 }
 
 .content-wrap{padding:18px 22px 52px;max-width:1380px;width:100%;margin:0 auto}
-.page{display:none}
-.page.active{display:block}
+.page{display:none !important}
+.page.active{display:block !important}
 
-/* Alert Box */
 .alert-box{
   display:none;background:var(--bad-bg);border:1px solid #fecaca;color:#991b1b;
   border-radius:14px;padding:12px 14px;margin-bottom:16px;
@@ -165,7 +162,6 @@ body{
 .alert-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
 .chip{background:#fff;border:1px solid #fca5a5;color:#b91c1c;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
 
-/* Top 3 KPI Row */
 .kpi-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
 .kpi-card{
   background:var(--surface);border:1px solid var(--line);border-radius:15px;
@@ -183,7 +179,6 @@ body{
 .kpi-val{font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
 .kpi-sub{font-size:11.5px;color:var(--muted)}
 
-/* 4-Column Metric / Category Grid */
 .metric-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
 .m-card{
   background:var(--surface);border:1px solid var(--line);border-radius:14px;
@@ -208,7 +203,6 @@ body{
 .pill-up{background:#dcfce7;color:#15803d;padding:1px 6px;border-radius:999px;font-weight:700}
 .pill-due{background:#fee2e2;color:#b91c1c;padding:1px 6px;border-radius:999px;font-weight:700}
 
-/* Cards & Panels */
 .card,.panel{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   padding:16px;margin-bottom:16px;box-shadow:var(--shadow);
@@ -241,7 +235,6 @@ input,select{
 input:focus,select:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(20,108,92,.12)}
 label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
 
-/* Table */
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:8px}
 table{width:100%;border-collapse:separate;border-spacing:0;min-width:980px;background:#fff}
 th,td{padding:10px 9px;border-bottom:1px solid #f1f5f9;text-align:left;font-size:13px}
@@ -285,7 +278,20 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
 .print-only-header{display:none}
 .autosave-tag{display:none}
 
-/* Responsive */
+.io-modal{
+  display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);
+  z-index:10000;align-items:center;justify-content:center;padding:16px;
+}
+.io-modal.open{display:flex}
+.io-box{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:18px;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+.io-box textarea{
+  width:100%;height:160px;border:1px solid #cbd5e1;border-radius:10px;
+  padding:10px;font-family:monospace;font-size:12px;margin:10px 0;
+}
+
 @media(max-width:1100px){
   .metric-grid-4{grid-template-columns:repeat(2,1fr)}
 }
@@ -310,7 +316,7 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
 }
 @media print{
   body{background:#fff}
-  .sidebar,.topbar,.actions,#printBtn,#add,.danger,#importBtn,#export,#csv,#reset,.inline-form,.due-form,.tabs{display:none !important}
+  .sidebar,.topbar,.actions,.io-modal,#printBtn,#add,.danger,#importBtn,#export,#csv,#dueCsv,#reset,.inline-form,.due-form,.tabs{display:none !important}
   .app-shell{display:block}
   .page{display:block !important;margin-bottom:18px}
   .panel,.card,.kpi-card,.m-card{box-shadow:none;border:1px solid #cbd5e1;break-inside:avoid}
@@ -392,7 +398,6 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
         <div class="alert-chips" id="lowAlertChips"></div>
       </section>
 
-      <!-- PAGE 1: DASHBOARD -->
       <div class="page active" id="page-dashboard">
         <section class="kpi-3">
           <div class="kpi-card">
@@ -494,7 +499,6 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
         </section>
       </div>
 
-      <!-- PAGE 2: DAILY STOCK -->
       <div class="page" id="page-stock">
         <section class="panel">
           <h2>📊 দৈনিক স্টক হিসাব</h2>
@@ -522,7 +526,6 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
         </section>
       </div>
 
-      <!-- PAGE 3: PURCHASE & DAMAGE -->
       <div class="page" id="page-purdmg">
         <section class="grid-2">
           <div class="panel">
@@ -534,7 +537,7 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
               </div>
               <div>
                 <label>পরিমাণ (Qty)</label>
-                <input type="number" id="purQty" min="1" step="1" placeholder="0" enterkeyhint="done">
+                <input type="number" id="purQty" min="1" step="1" placeholder="0" enterkeyhint="next">
               </div>
               <div>
                 <label>নোট (ঐচ্ছিক)</label>
@@ -554,7 +557,7 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
               </div>
               <div>
                 <label>নষ্ট পরিমাণ (Qty)</label>
-                <input type="number" id="dmgQty" min="1" step="1" placeholder="0" enterkeyhint="done">
+                <input type="number" id="dmgQty" min="1" step="1" placeholder="0" enterkeyhint="next">
               </div>
               <div>
                 <label>কারণ/নোট</label>
@@ -567,7 +570,6 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
         </section>
       </div>
 
-      <!-- PAGE 4: DUE LEDGER -->
       <div class="page" id="page-ledger">
         <section class="kpi-3">
           <div class="kpi-card">
@@ -664,7 +666,6 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
         </section>
       </div>
 
-      <!-- PAGE 5: SALES REPORT & BACKUP -->
       <div class="page" id="page-report">
         <section class="panel">
           <h2>🧾 দৈনিক Secondary Sales ও লাভ রিপোর্ট</h2>
@@ -692,14 +693,28 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
             <button type="button" class="amber" id="printBtn2">🖨️ রিপোর্ট প্রিন্ট করুন</button>
             <button type="button" class="green" id="csv">আজকের স্টক রিপোর্ট CSV</button>
             <button type="button" class="green" id="dueCsv">বকেয়া লেজার CSV</button>
-            <button type="button" class="secondary" id="export">ডাটা Export (JSON)</button>
-            <button type="button" class="secondary" id="importBtn">ডাটা Import (JSON)</button>
-            <input id="importFile" type="file" accept="application/json" hidden>
+            <button type="button" class="secondary" id="export">ডাটা Export / Backup</button>
+            <button type="button" class="secondary" id="importBtn">ডাটা Import</button>
+            <input id="importFile" type="file" accept="*/*" hidden>
             <button type="button" class="danger" id="reset">সব ডাটা Reset</button>
           </div>
+          <div id="ioStatusMsg" class="hint" style="margin-top:8px"></div>
         </section>
       </div>
     </main>
+  </div>
+</div>
+
+<div class="io-modal" id="ioModal">
+  <div class="io-box">
+    <h3 id="ioModalTitle" style="margin:0 0 6px;font-size:16px">ব্যাকআপ ডাটা</h3>
+    <div id="ioModalDesc" class="hint"></div>
+    <textarea id="ioTextarea"></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+      <button type="button" class="secondary" id="ioCopyBtn">কপি করুন</button>
+      <button type="button" class="green" id="ioApplyBtn" style="display:none">Import করুন</button>
+      <button type="button" class="danger" id="ioCloseBtn">বন্ধ করুন</button>
+    </div>
   </div>
 </div>
 
@@ -724,6 +739,28 @@ const starter=[
 ];
 
 const KEY='stock_manager_v1';
+const memStore={};
+
+function storageGet(k){
+  try{
+    if(window.localStorage) return window.localStorage.getItem(k);
+  }catch(e){}
+  return memStore[k] || null;
+}
+
+function storageSet(k,v){
+  memStore[k]=v;
+  try{
+    if(window.localStorage) window.localStorage.setItem(k,v);
+  }catch(e){}
+}
+
+function storageRemove(k){
+  delete memStore[k];
+  try{
+    if(window.localStorage) window.localStorage.removeItem(k);
+  }catch(e){}
+}
 
 function getDeviceToday(){
   const now=new Date();
@@ -741,10 +778,11 @@ let ledgerPartyFilter='due';
 let ledgerTxFilter='all';
 let selectedPartyFilter='';
 let lastTouchTime=0;
+let ioMode='export';
 
 function load(){
   try{
-    let x=JSON.parse(localStorage.getItem(KEY));
+    let x=JSON.parse(storageGet(KEY));
     if(x && Array.isArray(x.products) && x.days){
       if(typeof x.lowStockLimit!=='number') x.lowStockLimit=10;
       if(!x.purchases) x.purchases={};
@@ -776,7 +814,7 @@ function flushSessionState(){
 function save(){
   try{
     flushSessionState();
-    localStorage.setItem(KEY,JSON.stringify(state));
+    storageSet(KEY,JSON.stringify(state));
   }catch(e){}
 }
 
@@ -794,11 +832,13 @@ function currentDate(){return $('date').value||today}
 
 function switchPage(page, shouldSave=true){
   activePage=page;
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    b.classList.toggle('active',b.dataset.page===page);
+  });
   document.querySelectorAll('.page').forEach(p=>{
-    const match=p.id==='page-'+page;
-    p.classList.toggle('active',match);
-    p.style.display=match?'block':'none';
+    const isTarget=(p.id==='page-'+page);
+    p.classList.toggle('active',isTarget);
+    p.style.setProperty('display',isTarget?'block':'none','important');
   });
   if(page==='dashboard'){
     drawChart(ensureDay(currentDate()),Math.max(0,val($('lowLimit').value)));
@@ -818,7 +858,7 @@ window.closeMenuDrawer=function(){
 
 window.openPage=function(pageName){
   const now=Date.now();
-  if(now - lastTouchTime < 350 && window.__lastTouchPage === pageName){
+  if(now - lastTouchTime < 300 && window.__lastTouchPage === pageName){
     return;
   }
   lastTouchTime=now;
@@ -1442,22 +1482,27 @@ $('rows').addEventListener('change',e=>{
   }
 });
 
-$('rows').addEventListener('keydown',e=>{
-  if(e.key!=='Enter') return;
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter' && e.keyCode!==13) return;
   const t=e.target;
-  if(!t || !t.matches('input')) return;
-  e.preventDefault();
+  if(!t || !t.matches('input, select')) return;
+  if(t.id==='search' || t.id==='memoQuickFind' || t.id==='ioTextarea') return;
 
-  const allInputs=Array.from(document.querySelectorAll('#rows input'));
-  const idx=allInputs.indexOf(t);
-  if(idx>=0 && idx+1<allInputs.length){
-    const next=allInputs[idx+1];
-    next.focus({preventScroll:false});
-    try{
-      if(next.type==='text') next.setSelectionRange(next.value.length,next.value.length);
-    }catch(err){}
+  e.preventDefault();
+  e.stopPropagation();
+  const container=t.closest('.page') || document;
+  const fields=Array.from(container.querySelectorAll('input:not([type="hidden"]):not([disabled]), select:not([disabled])'));
+  const idx=fields.indexOf(t);
+  if(idx>=0 && idx+1<fields.length){
+    const next=fields[idx+1];
+    requestAnimationFrame(()=>{
+      next.focus({preventScroll:false});
+      try{
+        if(next.type==='text') next.setSelectionRange(next.value.length,next.value.length);
+      }catch(err){}
+    });
   }
-});
+}, true);
 
 $('rows').addEventListener('click',e=>{
   const id=e.target.dataset.delete;
@@ -1651,8 +1696,16 @@ $('topAllBtn').onclick=()=>{
   render(false);
 };
 
-$('printBtn').onclick=()=>window.print();
-$('printBtn2').onclick=()=>window.print();
+function triggerPrint(){
+  try{
+    window.print();
+  }catch(e){
+    $('ioStatusMsg').textContent='এই ডিভাইসে সরাসরি প্রিন্ট ডায়ালগ খোলা যায়নি, CSV বা Backup ব্যবহার করুন।';
+  }
+}
+
+$('printBtn').onclick=triggerPrint;
+$('printBtn2').onclick=triggerPrint;
 $('date').addEventListener('change',()=>render(false));
 
 function handleQueryChange(fromMemoBox=false){
@@ -1729,35 +1782,107 @@ $('add').onclick=()=>{
   render(false);
 };
 
-$('export').onclick=()=>download('stock-manager-backup.json',JSON.stringify(state,null,2),'application/json');
-$('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{
-  const f=e.target.files[0];
-  if(!f)return;
+function openIoModal(mode, title, desc, text){
+  ioMode=mode;
+  $('ioModalTitle').textContent=title;
+  $('ioModalDesc').textContent=desc;
+  $('ioTextarea').value=text || '';
+  $('ioApplyBtn').style.display=(mode==='import')?'inline-block':'none';
+  $('ioCopyBtn').style.display=(mode==='import')?'none':'inline-block';
+  $('ioModal').classList.add('open');
+}
+
+$('ioCloseBtn').onclick=()=>{$('ioModal').classList.remove('open')};
+
+$('ioCopyBtn').onclick=()=>{
+  const ta=$('ioTextarea');
+  ta.select();
   try{
-    const x=JSON.parse(await f.text());
-    if(!Array.isArray(x.products)||!x.days)throw Error();
-    if(confirm('বর্তমান ডাটা বদলে Import করবেন?')){
-      state=x;
-      if(typeof state.lowStockLimit!=='number') state.lowStockLimit=10;
-      if(!state.purchases) state.purchases={};
-      if(!state.damages) state.damages={};
-      if(!Array.isArray(state.dues)) state.dues=[];
-      if(!state.activePage) state.activePage='dashboard';
-      if(!state.topMode) state.topMode='day';
-      $('lowLimit').value=state.lowStockLimit;
-      $('date').value=today;
-      topMode=state.topMode;
-      activePage=state.activePage;
-      switchPage(activePage,false);
-      $('topDayBtn').classList.toggle('active',topMode==='day');
-      $('topAllBtn').classList.toggle('active',topMode==='all');
-      save();
-      render(false);
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value);
+    }else{
+      document.execCommand('copy');
+    }
+    $('ioStatusMsg').textContent='ডাটা কপি হয়েছে।';
+  }catch(e){
+    $('ioStatusMsg').textContent='বক্স থেকে ডাটা সিলেক্ট করে কপি করুন।';
+  }
+};
+
+function applyImportedJsonText(rawText){
+  const x=JSON.parse(rawText);
+  if(!Array.isArray(x.products)||!x.days) throw new Error('Invalid format');
+  state=x;
+  if(typeof state.lowStockLimit!=='number') state.lowStockLimit=10;
+  if(!state.purchases) state.purchases={};
+  if(!state.damages) state.damages={};
+  if(!Array.isArray(state.dues)) state.dues=[];
+  if(!state.activePage) state.activePage='dashboard';
+  if(!state.topMode) state.topMode='day';
+  $('lowLimit').value=state.lowStockLimit;
+  $('date').value=today;
+  topMode=state.topMode;
+  activePage=state.activePage;
+  switchPage(activePage,false);
+  $('topDayBtn').classList.toggle('active',topMode==='day');
+  $('topAllBtn').classList.toggle('active',topMode==='all');
+  save();
+  render(false);
+  $('ioStatusMsg').textContent='Import সম্পন্ন হয়েছে।';
+}
+
+$('ioApplyBtn').onclick=()=>{
+  try{
+    applyImportedJsonText($('ioTextarea').value.trim());
+    $('ioModal').classList.remove('open');
+    alert('Import সম্পন্ন হয়েছে');
+  }catch(err){
+    alert('সঠিক JSON ব্যাকআপ ডাটা দিন');
+  }
+};
+
+function handleExportOrCsv(filename, content, mimeType){
+  const ok=download(filename, content, mimeType);
+  if(!ok){
+    openIoModal(
+      'export',
+      filename,
+      'ফাইল ডাউনলোড ব্লক থাকলে নিচের টেক্সট কপি করে সংরক্ষণ করুন:',
+      content
+    );
+  }else{
+    $('ioStatusMsg').textContent=filename+' তৈরি হয়েছে।';
+  }
+}
+
+$('export').onclick=()=>{
+  flushSessionState();
+  handleExportOrCsv('stock-manager-backup.json', JSON.stringify(state,null,2), 'application/json');
+};
+
+$('importBtn').onclick=()=>{
+  openIoModal(
+    'import',
+    'ডাটা Import (JSON)',
+    'ব্যাকআপ JSON কোড নিচে পেস্ট করে "Import করুন" চাপুন (অথবা নিচের ফাইল পিকার থেকে ফাইল বাছুন):',
+    ''
+  );
+  try{ $('importFile').click(); }catch(e){}
+};
+
+$('importFile').onchange=async e=>{
+  const f=e.target.files && e.target.files[0];
+  if(!f) return;
+  try{
+    const txt=await f.text();
+    $('ioTextarea').value=txt;
+    if(confirm('ফাইল থেকে বর্তমান ডাটা বদলে Import করবেন?')){
+      applyImportedJsonText(txt);
+      $('ioModal').classList.remove('open');
       alert('Import সম্পন্ন হয়েছে');
     }
   }catch(err){
-    alert('ফাইলটি সঠিক Stock Manager backup নয়');
+    alert('ফাইলটি পড়া যায়নি, বক্সে JSON পেস্ট করে Import করুন');
   }
   e.target.value='';
 };
@@ -1776,7 +1901,7 @@ $('csv').onclick=()=>{
     lines.push([p.name,p.dp,p.tp,val(x.opening),val(x.primary),sec,val(x.damage),cl,clDP.toFixed(2),totalSale.toFixed(2),profit.toFixed(2)]);
   });
   const csv='\uFEFF'+lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
-  download('stock-'+d+'.csv',csv,'text/csv;charset=utf-8');
+  handleExportOrCsv('stock-'+d+'.csv', csv, 'text/csv;charset=utf-8');
 };
 
 $('dueCsv').onclick=()=>{
@@ -1785,12 +1910,12 @@ $('dueCsv').onclick=()=>{
     lines.push([item.date,item.memo||'',item.party,item.type==='paid'?'Paid':'Due',val(item.amount).toFixed(2),item.note||'']);
   });
   const csv='\uFEFF'+lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
-  download('due-ledger-'+currentDate()+'.csv',csv,'text/csv;charset=utf-8');
+  handleExportOrCsv('due-ledger-'+currentDate()+'.csv', csv, 'text/csv;charset=utf-8');
 };
 
 $('reset').onclick=()=>{
   if(confirm('সব পণ্য, হিসাব ও বকেয়া লেজার মুছে নতুন করে শুরু করবেন? আগে Export করে রাখুন।')){
-    localStorage.removeItem(KEY);
+    storageRemove(KEY);
     state=load();
     $('lowLimit').value=state.lowStockLimit;
     $('date').value=today;
@@ -1803,10 +1928,24 @@ $('reset').onclick=()=>{
 };
 
 function download(name,data,type){
-  const a=document.createElement('a');
-  const u=URL.createObjectURL(new Blob([data],{type}));
-  a.href=u;a.download=name;a.click();
-  URL.revokeObjectURL(u);
+  try{
+    if(window.AndroidBridge && typeof window.AndroidBridge.saveFile === 'function'){
+      window.AndroidBridge.saveFile(name, data);
+      return true;
+    }
+    const blob=new Blob([data],{type});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    return true;
+  }catch(e){
+    return false;
+  }
 }
 
 if($('sideAddProductBtn')){

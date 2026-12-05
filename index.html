@@ -57,7 +57,7 @@ body{
   position:sticky;
   top:0;
   height:100vh;
-  z-index:9999;
+  z-index:40;
 }
 .side-top{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 18px}
 .side-brand{display:flex;align-items:center;gap:10px}
@@ -118,7 +118,7 @@ body{
   border-bottom:1px solid var(--line);
   padding:12px 22px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  position:sticky;top:0;z-index:20;
+  position:sticky;top:0;z-index:25;
 }
 .topbar-left{display:flex;align-items:center;gap:10px}
 .drawer-toggle{
@@ -156,6 +156,20 @@ body{
 .page{display:none}
 .page.active{display:block}
 
+/* Dashboard Team Bar */
+.dash-team-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--surface);border:1px solid var(--line);border-radius:15px;
+  padding:12px 16px;margin-bottom:14px;box-shadow:var(--shadow);
+}
+.dash-team-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:var(--ink)}
+.team-pill{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+  padding:4px 10px;font-size:12px;font-weight:700;color:#134e44;
+}
+.dash-team-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.dash-team-actions select{width:auto;min-width:140px;padding:7px 10px;font-size:12.5px}
+
 /* Alert Box */
 .alert-box{
   display:none;background:var(--bad-bg);border:1px solid #fecaca;color:#991b1b;
@@ -182,6 +196,19 @@ body{
 .kpi-title{font-size:13px;font-weight:700;color:#334155}
 .kpi-val{font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
 .kpi-sub{font-size:11.5px;color:var(--muted)}
+
+/* Ledger Summary Row */
+.summary{display:grid;gap:14px;margin-bottom:16px}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:15px;
+  padding:15px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;
+}
+.stat small{font-size:12px;font-weight:700;color:var(--muted)}
+.stat b{font-size:22px;font-weight:800;letter-spacing:-.4px}
+.stat.red b{color:var(--bad)}
+.stat.green b{color:var(--ok)}
+.stat.blue b{color:var(--blue)}
+.stat .sub{font-size:11.5px;color:var(--muted)}
 
 /* 4-Column Metric / Category Grid */
 .metric-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
@@ -241,7 +268,6 @@ input,select{
 input:focus,select:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(20,108,92,.12)}
 label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
 
-/* Table */
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:8px}
 table{width:100%;border-collapse:separate;border-spacing:0;min-width:980px;background:#fff}
 th,td{padding:10px 9px;border-bottom:1px solid #f1f5f9;text-align:left;font-size:13px}
@@ -262,14 +288,16 @@ td.name input{min-width:165px;font-weight:600}
 .num-red{text-align:right;color:var(--bad);font-weight:800}
 .num-muted{text-align:right;color:#334155;font-weight:600}
 .empty{text-align:center;padding:24px;color:var(--muted)}
-.low-row{background:#fffafa !important}
 
+.low-row{background:#fffafa !important}
+.badge-low{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;background:#fee2e2;color:#b91c1c}
 .badge-due{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:#fee2e2;color:#b91c1c}
 .badge-paid{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:#dcfce7;color:#15803d}
 .badge-memo{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:800;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.badge-sr{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
 
 .inline-form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:9px;align-items:end;margin-top:10px}
-.due-form{display:grid;grid-template-columns:1fr 1.3fr .95fr .95fr 1.2fr auto;gap:9px;align-items:end;margin-top:10px}
+.due-form{display:grid;grid-template-columns:.9fr 1.2fr .9fr .9fr 1.1fr auto;gap:9px;align-items:end;margin-top:10px}
 .mini-list{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;max-height:240px;overflow:auto}
 .mini-item{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:8px 0;border-bottom:1px solid #f1f5f9;gap:8px}
 .mini-item:last-child{border-bottom:0}
@@ -285,6 +313,25 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
 .print-only-header{display:none}
 .autosave-tag{display:none}
 
+/* Modal */
+.modal-backdrop{
+  display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);
+  z-index:80;align-items:center;justify-content:center;padding:16px;
+}
+.modal-backdrop.open{display:flex}
+.modal-card{
+  background:var(--surface);color:var(--ink);width:100%;max-width:460px;
+  border-radius:16px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.25);border:1px solid var(--line);
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.modal-head h3{margin:0;font-size:16px;font-weight:800}
+.sr-chip-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:150px;overflow:auto}
+.sr-chip{
+  display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);
+  border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;
+}
+.sr-chip button{padding:0 4px;background:transparent;color:var(--bad);font-size:14px;line-height:1}
+
 /* Responsive */
 @media(max-width:1100px){
   .metric-grid-4{grid-template-columns:repeat(2,1fr)}
@@ -296,7 +343,7 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
   }
   .sidebar.open{left:0;box-shadow:0 12px 32px rgba(0,0,0,.35)}
   .drawer-toggle{display:inline-grid;place-items:center}
-  .kpi-3{grid-template-columns:1fr}
+  .kpi-3,.summary{grid-template-columns:1fr}
   .grid-2{grid-template-columns:1fr}
   .due-form{grid-template-columns:1fr 1fr}
   .due-form button{grid-column:span 2}
@@ -310,10 +357,10 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
 }
 @media print{
   body{background:#fff}
-  .sidebar,.topbar,.actions,#printBtn,#add,.danger,#importBtn,#export,#csv,#reset,.inline-form,.due-form,.tabs{display:none !important}
+  .sidebar,.topbar,.dash-team-actions,.actions,#printBtn,#add,.danger,#importBtn,#export,#csv,#reset,.inline-form,.due-form,.tabs,.modal-backdrop{display:none !important}
   .app-shell{display:block}
   .page{display:block !important;margin-bottom:18px}
-  .panel,.card,.kpi-card,.m-card{box-shadow:none;border:1px solid #cbd5e1;break-inside:avoid}
+  .panel,.card,.kpi-card,.m-card,.stat,.dash-team-bar{box-shadow:none;border:1px solid #cbd5e1;break-inside:avoid}
   .print-only-header{display:block;margin-bottom:12px;border-bottom:2px solid #0f172a;padding-bottom:8px}
 }
 </style>
@@ -327,16 +374,16 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
           <div class="side-mark">S</div>
           <span class="side-name">Stockly</span>
         </div>
-        <button type="button" id="closeDrawerBtn" onclick="closeMenuDrawer()" ontouchstart="closeMenuDrawer()" style="background:rgba(255,255,255,.1);color:#fff;padding:5px 8px;font-size:12px">✕</button>
+        <button type="button" id="closeDrawerBtn" style="background:rgba(255,255,255,.1);color:#fff;padding:5px 8px;font-size:12px">✕</button>
       </div>
 
       <div class="side-group-label">Menu</div>
       <nav class="side-nav" id="navTabs">
-        <button type="button" class="nav-btn active" data-page="dashboard" onclick="openPage('dashboard')" ontouchstart="openPage('dashboard')"><span>⊞</span><span>Overview</span></button>
-        <button type="button" class="nav-btn" data-page="stock" onclick="openPage('stock')" ontouchstart="openPage('stock')"><span>📦</span><span>Daily Stock</span></button>
-        <button type="button" class="nav-btn" data-page="purdmg" onclick="openPage('purdmg')" ontouchstart="openPage('purdmg')"><span>📥</span><span>Purchase &amp; Damage</span></button>
-        <button type="button" class="nav-btn" data-page="ledger" onclick="openPage('ledger')" ontouchstart="openPage('ledger')"><span>📒</span><span>Memo Due Ledger</span></button>
-        <button type="button" class="nav-btn" data-page="report" onclick="openPage('report')" ontouchstart="openPage('report')"><span>🧾</span><span>Sales &amp; Backup</span></button>
+        <button class="nav-btn active" data-page="dashboard"><span>⊞</span><span>Overview</span></button>
+        <button class="nav-btn" data-page="stock"><span>📦</span><span>Daily Stock</span></button>
+        <button class="nav-btn" data-page="purdmg"><span>📥</span><span>Purchase &amp; Damage</span></button>
+        <button class="nav-btn" data-page="ledger"><span>📒</span><span>Memo Due Ledger</span></button>
+        <button class="nav-btn" data-page="report"><span>🧾</span><span>Sales &amp; Backup</span></button>
       </nav>
 
       <div class="side-promo">
@@ -348,6 +395,7 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
     </div>
 
     <div class="side-footer">
+      <button type="button" class="side-mini-btn" id="openTeamBtnSide"><span>👥</span><span>DB / Manager / SR</span></button>
       <button type="button" class="side-mini-btn" id="printBtn"><span>🖨️</span><span>Print Report</span></button>
       <button type="button" class="side-mini-btn" id="sideExportBtn"><span>💾</span><span>Backup JSON</span></button>
       <span class="autosave-tag" id="autosaveStatus"></span>
@@ -357,7 +405,7 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
   <div class="main-col">
     <header class="topbar">
       <div class="topbar-left">
-        <button type="button" class="drawer-toggle" id="openDrawerBtn" aria-label="Toggle Menu" onclick="toggleMenuDrawer()" ontouchstart="toggleMenuDrawer()">☰</button>
+        <button type="button" class="drawer-toggle" id="openDrawerBtn" aria-label="Toggle Menu">☰</button>
         <div>
           <h1 class="page-heading">Stock &amp; Memo Manager</h1>
           <p class="page-sub">Let's check your store stock, sales &amp; memos today</p>
@@ -367,7 +415,7 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
       <div class="topbar-right">
         <div class="top-search">
           <span class="top-search-ico">🔍</span>
-          <input id="search" placeholder="Search product, party, memo #...">
+          <input id="search" placeholder="Search product, party, memo #, SR...">
         </div>
         <div class="date-chip">
           <span>📅</span>
@@ -387,6 +435,7 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
         <div id="printMeta" style="font-size:13px;color:#334155;margin-top:4px"></div>
       </div>
 
+      <!-- Low Stock Alert Banner -->
       <section class="alert-box" id="lowAlertBox">
         <strong>⚠️ Low Stock Alert (<span id="lowAlertCount">0</span> টি পণ্য নির্ধারিত সীমার নিচে):</strong>
         <div class="alert-chips" id="lowAlertChips"></div>
@@ -394,6 +443,20 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
 
       <!-- PAGE 1: DASHBOARD -->
       <div class="page active" id="page-dashboard">
+        <section class="dash-team-bar" id="dashboardTeamBar">
+          <div class="dash-team-meta">
+            <span class="team-pill">🏢 DB Point: <strong id="dashDbPoint">Set kora hoyni</strong></span>
+            <span class="team-pill">👔 Manager: <strong id="dashManagerName">Set kora hoyni</strong></span>
+            <span class="team-pill">🧑‍💼 SRs (<span id="dashSrCount">0</span>): <strong id="dashSrNames">—</strong></span>
+          </div>
+          <div class="dash-team-actions">
+            <select id="dashSrFilter" class="sr-select-dropdown" data-allow-all="true" title="SR অনুযায়ী ফিল্টার">
+              <option value="">All SRs</option>
+            </select>
+            <button type="button" class="secondary" id="openTeamBtnDash">⚙️ DB / Manager / SR</button>
+          </div>
+        </section>
+
         <section class="kpi-3">
           <div class="kpi-card">
             <div class="kpi-top">
@@ -485,8 +548,8 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
             <h2>
               <span>🏆 Top Selling Product</span>
               <div class="tabs">
-                <button type="button" class="tab-btn active" id="topDayBtn">আজকের</button>
-                <button type="button" class="tab-btn" id="topAllBtn">সব দিন</button>
+                <button class="tab-btn active" id="topDayBtn">আজকের</button>
+                <button class="tab-btn" id="topAllBtn">সব দিন</button>
               </div>
             </h2>
             <div id="topSellingList" class="mini-list" style="max-height:205px"></div>
@@ -540,7 +603,7 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
                 <label>নোট (ঐচ্ছিক)</label>
                 <input type="text" id="purNote" placeholder="চালান/নোট" enterkeyhint="done">
               </div>
-              <button type="button" class="green" id="purAddBtn">+ যোগ করুন</button>
+              <button class="green" id="purAddBtn">+ যোগ করুন</button>
             </div>
             <div id="purLog" class="mini-list"></div>
           </div>
@@ -560,7 +623,7 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
                 <label>কারণ/নোট</label>
                 <input type="text" id="dmgNote" placeholder="ফাটা/নষ্ট" enterkeyhint="done">
               </div>
-              <button type="button" class="danger" style="padding:10px 14px" id="dmgAddBtn">- Damage যোগ</button>
+              <button class="danger" style="padding:10px 14px" id="dmgAddBtn">- Damage যোগ</button>
             </div>
             <div id="dmgLog" class="mini-list"></div>
           </div>
@@ -569,19 +632,21 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
 
       <!-- PAGE 4: DUE LEDGER -->
       <div class="page" id="page-ledger">
-        <section class="kpi-3">
-          <div class="kpi-card">
+        <section class="summary" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat red">
             <small>সর্বমোট বাকি (Total Due)</small>
-            <strong id="ledgerTotalDue">৳0.00</strong>
+            <b id="ledgerTotalDue">৳0.00</b>
+            <span class="sub">সকল কাস্টমার/দোকানের মোট বাকি</span>
           </div>
-          <div class="kpi-card">
+          <div class="stat green">
             <small>সর্বমোট জমা / পরিশোধ (Total Paid)</small>
-            <strong id="ledgerTotalPaid">৳0.00</strong>
+            <b id="ledgerTotalPaid">৳0.00</b>
+            <span class="sub">সকল কাস্টমার/দোকানের মোট জমা</span>
           </div>
-          <div class="kpi-card">
+          <div class="stat blue">
             <small>নিট পাওনা / অবশিষ্ট বকেয়া</small>
-            <strong id="ledgerNetBalance">৳0.00</strong>
-            <div class="kpi-sub">বকেয়া বাকি আছে: <strong id="ledgerActiveCount">0</strong> টি পার্টি</div>
+            <b id="ledgerNetBalance">৳0.00</b>
+            <span class="sub">বকেয়া বাকি আছে: <strong id="ledgerActiveCount">0</strong> টি পার্টি</span>
           </div>
         </section>
 
@@ -589,10 +654,14 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
           <h2>
             <span>📒 নতুন বকেয়া (Due) বা জমা (Paid) এন্ট্রি</span>
             <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-              <input type="text" id="memoQuickFind" placeholder="মেমো নাম্বার লিখে খুঁজুন..." style="width:210px;padding:7px 11px;font-size:12.5px">
-              <button type="button" class="secondary" id="memoClearBtn" style="padding:7px 10px;font-size:12px">ক্লিয়ার</button>
+              <select id="ledgerSrFilter" class="sr-select-dropdown" data-allow-all="true" style="width:155px;padding:7px 10px;font-size:12.5px">
+                <option value="">All SRs</option>
+              </select>
+              <input type="text" id="memoQuickFind" placeholder="মেমো নাম্বার লিখে খুঁজুন..." style="width:200px;padding:7px 11px;font-size:12.5px">
+              <button class="secondary" id="memoClearBtn" style="padding:7px 10px;font-size:12px">ক্লিয়ার</button>
             </span>
           </h2>
+
           <div id="memoMatchBox" style="display:none;margin-top:10px;padding:12px;border-radius:12px;border:1px solid #bfdbfe;background:#eff6ff"></div>
           <div class="due-form">
             <div>
@@ -605,6 +674,12 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
               <datalist id="partySuggestions"></datalist>
             </div>
             <div>
+              <label>SR (ঐচ্ছিক)</label>
+              <select id="dueSr" class="sr-select-dropdown" data-allow-all="false">
+                <option value="">Select SR</option>
+              </select>
+            </div>
+            <div>
               <label>লেনদেনের ধরন</label>
               <select id="dueType">
                 <option value="due">বাকি / বকেয়া (+ Due)</option>
@@ -615,11 +690,11 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
               <label>টাকার পরিমাণ (৳)</label>
               <input type="number" id="dueAmount" min="0.01" step="0.01" placeholder="0.00" enterkeyhint="next">
             </div>
-            <div>
-              <label>বিবরণ / নোট (ঐচ্ছিক)</label>
-              <input type="text" id="dueNote" placeholder="পণ্যের বিবরণ / মন্তব্য" enterkeyhint="done">
-            </div>
-            <button type="button" id="dueAddBtn">+ এন্ট্রি যোগ</button>
+            <button id="dueAddBtn">+ এন্ট্রি যোগ</button>
+          </div>
+          <div style="margin-top:8px">
+            <label>বিবরণ / নোট (ঐচ্ছিক)</label>
+            <input type="text" id="dueNote" placeholder="পণ্যের বিবরণ / মন্তব্য" enterkeyhint="done">
           </div>
         </section>
 
@@ -628,8 +703,8 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
             <h2>
               <span>🏪 পার্টি অনুযায়ী মোট বকেয়া সারসংক্ষেপ</span>
               <div class="tabs">
-                <button type="button" class="tab-btn active" id="ledgerOnlyDueBtn">শুধু বকেয়া আছে</button>
-                <button type="button" class="tab-btn" id="ledgerAllPartyBtn">সব পার্টি</button>
+                <button class="tab-btn active" id="ledgerOnlyDueBtn">শুধু বকেয়া আছে</button>
+                <button class="tab-btn" id="ledgerAllPartyBtn">সব পার্টি</button>
               </div>
             </h2>
             <div class="table-wrap">
@@ -653,9 +728,9 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
             <h2>
               <span>🕒 মেমো ও লেনদেনের ইতিহাস</span>
               <div class="tabs">
-                <button type="button" class="tab-btn active" id="txAllBtn">সব মেমো</button>
-                <button type="button" class="tab-btn" id="txDueOnlyBtn">শুধু বাকি মেমো</button>
-                <button type="button" class="tab-btn" id="txDayBtn">নির্বাচিত দিন</button>
+                <button class="tab-btn active" id="txAllBtn">সব মেমো</button>
+                <button class="tab-btn" id="txDueOnlyBtn">শুধু বাকি মেমো</button>
+                <button class="tab-btn" id="txDayBtn">নির্বাচিত দিন</button>
               </div>
             </h2>
             <div class="hint" id="txFilterLabel"></div>
@@ -689,17 +764,52 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
         <section class="panel">
           <h2>🛡️ ব্যাকআপ ও ব্যবহার</h2>
           <div class="actions">
-            <button type="button" class="amber" id="printBtn2">🖨️ রিপোর্ট প্রিন্ট করুন</button>
-            <button type="button" class="green" id="csv">আজকের স্টক রিপোর্ট CSV</button>
-            <button type="button" class="green" id="dueCsv">বকেয়া লেজার CSV</button>
-            <button type="button" class="secondary" id="export">ডাটা Export (JSON)</button>
-            <button type="button" class="secondary" id="importBtn">ডাটা Import (JSON)</button>
+            <button class="secondary" id="openTeamBtnReport">👥 DB / Manager / SR সেট করুন</button>
+            <button class="amber" id="printBtn2">🖨️ রিপোর্ট প্রিন্ট করুন</button>
+            <button class="green" id="csv">আজকের স্টক রিপোর্ট CSV</button>
+            <button class="green" id="dueCsv">বকেয়া লেজার CSV</button>
+            <button class="secondary" id="export">ডাটা Export (JSON)</button>
+            <button class="secondary" id="importBtn">ডাটা Import (JSON)</button>
             <input id="importFile" type="file" accept="application/json" hidden>
-            <button type="button" class="danger" id="reset">সব ডাটা Reset</button>
+            <button class="danger" id="reset">সব ডাটা Reset</button>
           </div>
         </section>
       </div>
     </main>
+  </div>
+</div>
+
+<!-- DB Point, Manager & SR Modal -->
+<div class="modal-backdrop" id="teamModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>DB Point, Manager &amp; SR</h3>
+      <button type="button" class="secondary" id="closeTeamModalBtn" style="padding:5px 9px">✕</button>
+    </div>
+
+    <div style="margin-bottom:12px">
+      <label for="dbPointInput">DB Point Name</label>
+      <input type="text" id="dbPointInput" placeholder="যেমন: Dhaka Central DB Point">
+    </div>
+
+    <div style="margin-bottom:12px">
+      <label for="managerNameInput">Manager Name</label>
+      <input type="text" id="managerNameInput" placeholder="যেমন: Tanvir Ahmed">
+    </div>
+
+    <div style="margin-bottom:14px">
+      <label for="newSrInput">SR (Sales Representative) List</label>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="newSrInput" placeholder="নতুন SR-এর নাম লিখুন">
+        <button type="button" class="green" id="addSrBtn">Add</button>
+      </div>
+      <div class="sr-chip-list" id="srListContainer"></div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button type="button" class="secondary" id="cancelTeamModalBtn">Close</button>
+      <button type="button" id="saveTeamModalBtn">Save Settings</button>
+    </div>
   </div>
 </div>
 
@@ -720,10 +830,13 @@ const starter=[
   {"code":"","name":"Ama Suji 500g","dp":26,"tp":28},
   {"code":"","name":"Ama Suji 1 kg","dp":70,"tp":74},
   {"code":"","name":"Ama maida 1 kg","dp":135,"tp":140},
+  {"code":"","name":"Shatez Water 500 ml","dp":"","tp":""},
+  {"code":"","name":"Shatez Water 500 ml","dp":"","tp":""},
   {"code":"","name":"Shatez Water 500 ml","dp":"","tp":""}
 ];
 
 const KEY='stock_manager_v1';
+const TEAM_KEY='stockly_team_v1';
 
 function getDeviceToday(){
   const now=new Date();
@@ -733,6 +846,15 @@ function getDeviceToday(){
   return `${y}-${m}-${d}`;
 }
 
+function normalizeTeam(raw){
+  if(!raw || typeof raw!=='object') return {dbPoint:'',manager:'',srs:[]};
+  return {
+    dbPoint:String(raw.dbPoint||'').trim(),
+    manager:String(raw.manager||'').trim(),
+    srs:Array.isArray(raw.srs)?raw.srs.map(s=>String(s).trim()).filter(Boolean):[]
+  };
+}
+
 let today=getDeviceToday();
 let state=load();
 let topMode=state.topMode || 'day';
@@ -740,7 +862,7 @@ let activePage=state.activePage || 'dashboard';
 let ledgerPartyFilter='due';
 let ledgerTxFilter='all';
 let selectedPartyFilter='';
-let lastTouchTime=0;
+let selectedSrFilter='';
 
 function load(){
   try{
@@ -752,8 +874,20 @@ function load(){
       if(!Array.isArray(x.dues)) x.dues=[];
       if(!x.activePage) x.activePage='dashboard';
       if(!x.topMode) x.topMode='day';
+      let team=normalizeTeam(x.team);
+      if(!team.dbPoint && !team.manager && !team.srs.length){
+        try{
+          const legacyTeam=JSON.parse(localStorage.getItem(TEAM_KEY));
+          team=normalizeTeam(legacyTeam);
+        }catch(e){}
+      }
+      x.team=team;
       return x;
     }
+  }catch(e){}
+  let fallbackTeam={dbPoint:'',manager:'',srs:[]};
+  try{
+    fallbackTeam=normalizeTeam(JSON.parse(localStorage.getItem(TEAM_KEY)));
   }catch(e){}
   return {
     products:starter.map((p,i)=>({...p,id:'p'+i})),
@@ -761,6 +895,7 @@ function load(){
     purchases:{},
     damages:{},
     dues:[],
+    team:fallbackTeam,
     lowStockLimit:10,
     activePage:'dashboard',
     topMode:'day'
@@ -771,12 +906,16 @@ function flushSessionState(){
   state.activePage=activePage;
   state.topMode=topMode;
   state.lowStockLimit=Math.max(0,val($('lowLimit').value));
+  state.team=normalizeTeam(state.team);
 }
 
 function save(){
   try{
     flushSessionState();
     localStorage.setItem(KEY,JSON.stringify(state));
+    localStorage.setItem(TEAM_KEY,JSON.stringify(state.team));
+    const pill=$('savePill'); if(pill) pill.textContent='';
+    const badge=$('autosaveStatus'); if(badge) badge.textContent='';
   }catch(e){}
 }
 
@@ -792,40 +931,85 @@ function unitProfit(p){return val(p.tp)-val(p.dp)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function currentDate(){return $('date').value||today}
 
+function getTeam(){
+  state.team=normalizeTeam(state.team);
+  return state.team;
+}
+
+function renderTeamUI(){
+  const team=getTeam();
+  if($('dashDbPoint')) $('dashDbPoint').textContent=team.dbPoint || 'Set kora hoyni';
+  if($('dashManagerName')) $('dashManagerName').textContent=team.manager || 'Set kora hoyni';
+  if($('dashSrCount')) $('dashSrCount').textContent=team.srs.length;
+  if($('dashSrNames')) $('dashSrNames').textContent=team.srs.length ? team.srs.join(', ') : '—';
+
+  document.querySelectorAll('.sr-select-dropdown').forEach(sel=>{
+    const allowAll=sel.dataset.allowAll==='true';
+    const currentVal=sel.id==='dashSrFilter' || sel.id==='ledgerSrFilter' ? selectedSrFilter : sel.value;
+    sel.innerHTML=allowAll
+      ? '<option value="">All SRs</option>'
+      : '<option value="">Select SR</option>';
+    team.srs.forEach(sr=>{
+      const opt=document.createElement('option');
+      opt.value=sr;
+      opt.textContent=sr;
+      sel.appendChild(opt);
+    });
+    if(currentVal && [...sel.options].some(o=>o.value===currentVal)){
+      sel.value=currentVal;
+    }else if(sel.id==='dashSrFilter' || sel.id==='ledgerSrFilter'){
+      selectedSrFilter='';
+      sel.value='';
+    }
+  });
+}
+
+function renderModalSrChips(srs){
+  const wrap=$('srListContainer');
+  if(!wrap) return;
+  wrap.innerHTML=srs.length
+    ? srs.map((sr,idx)=>`<span class="sr-chip">${esc(sr)}<button type="button" data-rmsr="${idx}" title="Remove">×</button></span>`).join('')
+    : '<span class="hint">এখনো কোনো SR যোগ করা হয়নি।</span>';
+}
+
+let draftTeam={dbPoint:'',manager:'',srs:[]};
+
+function openTeamModal(){
+  const cur=getTeam();
+  draftTeam={
+    dbPoint:cur.dbPoint,
+    manager:cur.manager,
+    srs:[...cur.srs]
+  };
+  $('dbPointInput').value=draftTeam.dbPoint;
+  $('managerNameInput').value=draftTeam.manager;
+  $('newSrInput').value='';
+  renderModalSrChips(draftTeam.srs);
+  $('teamModal').classList.add('open');
+  $('dbPointInput').focus();
+}
+
+function closeTeamModal(){
+  $('teamModal').classList.remove('open');
+}
+
 function switchPage(page, shouldSave=true){
   activePage=page;
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-  document.querySelectorAll('.page').forEach(p=>{
-    const match=p.id==='page-'+page;
-    p.classList.toggle('active',match);
-    p.style.display=match?'block':'none';
-  });
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
   if(page==='dashboard'){
     drawChart(ensureDay(currentDate()),Math.max(0,val($('lowLimit').value)));
   }
   if(shouldSave) save();
 }
 
-window.toggleMenuDrawer=function(){
-  const sb=document.getElementById('sidebar');
-  if(sb) sb.classList.toggle('open');
-};
-
-window.closeMenuDrawer=function(){
-  const sb=document.getElementById('sidebar');
-  if(sb) sb.classList.remove('open');
-};
-
-window.openPage=function(pageName){
-  const now=Date.now();
-  if(now - lastTouchTime < 350 && window.__lastTouchPage === pageName){
-    return;
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.nav-btn');
+  if(btn && btn.dataset.page){
+    e.preventDefault();
+    switchPage(btn.dataset.page,true);
   }
-  lastTouchTime=now;
-  window.__lastTouchPage=pageName;
-  switchPage(pageName,true);
-  closeMenuDrawer();
-};
+});
 
 function findPreviousClosingForProduct(targetDate, pid){
   const sortedDates=Object.keys(state.days).sort();
@@ -893,7 +1077,7 @@ function renderLogs(d){
         <span><strong>${esc(item.name)}</strong> <small style="color:var(--muted)">(${esc(item.note||'Purchase')})</small></span>
         <span>
           <strong style="color:var(--ok);margin-right:8px">+${item.qty}</strong>
-          <button type="button" class="danger" style="padding:3px 7px;font-size:11px" data-delpur="${origIdx}">×</button>
+          <button class="danger" style="padding:3px 7px;font-size:11px" data-delpur="${origIdx}">×</button>
         </span>
       </div>`;
     }).join('')
@@ -906,7 +1090,7 @@ function renderLogs(d){
         <span><strong>${esc(item.name)}</strong> <small style="color:var(--muted)">(${esc(item.note||'Damage')})</small></span>
         <span>
           <strong style="color:var(--bad);margin-right:8px">-${item.qty}</strong>
-          <button type="button" class="danger" style="padding:3px 7px;font-size:11px" data-deldmg="${origIdx}">×</button>
+          <button class="danger" style="padding:3px 7px;font-size:11px" data-deldmg="${origIdx}">×</button>
         </span>
       </div>`;
     }).join('')
@@ -918,13 +1102,17 @@ function normMemo(s){
 }
 
 function matchesSearchEntry(entry, q){
+  if(selectedSrFilter && String(entry.sr||'').toLowerCase()!==selectedSrFilter.toLowerCase()){
+    return false;
+  }
   if(!q) return true;
   const nq=normMemo(q);
   const memo=normMemo(entry.memo||'');
   const party=String(entry.party||'').toLowerCase();
+  const sr=String(entry.sr||'').toLowerCase();
   const note=String(entry.note||'').toLowerCase();
   const date=String(entry.date||'').toLowerCase();
-  return memo.includes(nq) || party.includes(q.toLowerCase()) || note.includes(q.toLowerCase()) || date.includes(q.toLowerCase());
+  return memo.includes(nq) || party.includes(q.toLowerCase()) || sr.includes(q.toLowerCase()) || note.includes(q.toLowerCase()) || date.includes(q.toLowerCase());
 }
 
 function renderDueLedger(){
@@ -934,14 +1122,22 @@ function renderDueLedger(){
   if($('memoQuickFind') && $('memoQuickFind').value !== qRaw){
     $('memoQuickFind').value = qRaw;
   }
+
   const partyMap={};
   const matchedPartyKeys=new Set();
+  const scopedEntries=state.dues.filter(entry=>{
+    if(selectedSrFilter && String(entry.sr||'').toLowerCase()!==selectedSrFilter.toLowerCase()){
+      return false;
+    }
+    return true;
+  });
 
-  state.dues.forEach(entry=>{
+  scopedEntries.forEach(entry=>{
     const key=entry.party.trim().toLowerCase();
     if(!partyMap[key]){
-      partyMap[key]={name:entry.party.trim(),due:0,paid:0,memos:[]};
+      partyMap[key]={name:entry.party.trim(),due:0,paid:0,memos:[],srs:new Set()};
     }
+    if(entry.sr) partyMap[key].srs.add(entry.sr);
     if(entry.memo && entry.type!=='paid'){
       partyMap[key].memos.push(entry.memo);
     }
@@ -995,6 +1191,7 @@ function renderDueLedger(){
         <td>
           <strong>${esc(p.name)}</strong>
           ${p.balance<=0.009?'<span class="badge-paid" style="margin-left:6px">পরিশোধিত</span>':''}
+          ${p.srs.size?`<div style="margin-top:3px;display:flex;gap:4px;flex-wrap:wrap">${[...p.srs].map(s=>`<span class="badge-sr">${esc(s)}</span>`).join('')}</div>`:''}
           ${p.memos.length?`<div style="margin-top:3px;display:flex;gap:4px;flex-wrap:wrap">${p.memos.slice(-4).map(m=>`<span class="badge-memo">#${esc(m)}</span>`).join('')}</div>`:''}
         </td>
         <td class="num-muted">${money(p.due)}</td>
@@ -1002,8 +1199,8 @@ function renderDueLedger(){
         <td class="${p.balance>0.009?'num-red':'num'}">${money(p.balance)}</td>
         <td>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
-            <button type="button" class="green" style="padding:5px 8px;font-size:11px" data-quickpay="${esc(p.name)}">জমা নিন</button>
-            <button type="button" class="secondary" style="padding:5px 8px;font-size:11px" data-filterparty="${esc(p.name)}">ইতিহাস</button>
+            <button class="green" style="padding:5px 8px;font-size:11px" data-quickpay="${esc(p.name)}">জমা নিন</button>
+            <button class="secondary" style="padding:5px 8px;font-size:11px" data-filterparty="${esc(p.name)}">ইতিহাস</button>
           </div>
         </td>
       </tr>`).join('')
@@ -1011,6 +1208,9 @@ function renderDueLedger(){
 
   const d=currentDate();
   const txList=state.dues.slice().reverse().filter(entry=>{
+    if(selectedSrFilter && String(entry.sr||'').toLowerCase()!==selectedSrFilter.toLowerCase()){
+      return false;
+    }
     if(!q){
       if(ledgerTxFilter==='day' && entry.date!==d) return false;
       if(ledgerTxFilter==='dueonly' && entry.type==='paid') return false;
@@ -1024,8 +1224,8 @@ function renderDueLedger(){
   if(memoBox){
     if(q){
       const nq=normMemo(q);
-      const exactMemos=state.dues.filter(e=>normMemo(e.memo)===nq);
-      const memoHits=exactMemos.length ? exactMemos : state.dues.filter(e=>normMemo(e.memo).includes(nq));
+      const exactMemos=scopedEntries.filter(e=>normMemo(e.memo)===nq);
+      const memoHits=exactMemos.length ? exactMemos : scopedEntries.filter(e=>normMemo(e.memo).includes(nq));
       if(memoHits.length){
         memoBox.style.display='block';
         memoBox.innerHTML=`
@@ -1038,12 +1238,13 @@ function renderDueLedger(){
                 <div>
                   <span class="badge-memo">মেমো #${esc(m.memo||'—')}</span>
                   <strong style="margin-left:6px">${esc(m.party)}</strong>
+                  ${m.sr?`<span class="badge-sr" style="margin-left:6px">SR: ${esc(m.sr)}</span>`:''}
                   <span class="${m.type==='paid'?'badge-paid':'badge-due'}" style="margin-left:6px">${m.type==='paid'?'জমা':'বাকি'}</span>
                   <div style="font-size:11.5px;color:var(--muted);margin-top:3px">তারিখ: <strong>${esc(m.date)}</strong> • পার্টির মোট অবশিষ্ট বকেয়া: <strong style="color:${pBal>0.009?'#dc2626':'#16a34a'}">${money(pBal)}</strong>${m.note?' • '+esc(m.note):''}</div>
                 </div>
                 <div style="display:flex;align-items:center;gap:7px">
                   <strong class="${m.type==='paid'?'num':'num-red'}" style="font-size:14px">${m.type==='paid'?'-':'+'}${money(m.amount)}</strong>
-                  ${m.type!=='paid'?`<button type="button" class="green" style="padding:5px 9px;font-size:11.5px" data-paymemo="${esc(m.party)}" data-memono="${esc(m.memo||'')}">জমা নিন</button>`:''}
+                  ${m.type!=='paid'?`<button class="green" style="padding:5px 9px;font-size:11.5px" data-paymemo="${esc(m.party)}" data-memono="${esc(m.memo||'')}" data-sr="${esc(m.sr||'')}">জমা নিন</button>`:''}
                 </div>
               </div>`;
             }).join('')}
@@ -1058,11 +1259,12 @@ function renderDueLedger(){
     }
   }
 
-  if(selectedPartyFilter){
-    $('txFilterLabel').innerHTML=`<strong>${esc(selectedPartyFilter)}</strong> <button type="button" class="secondary" id="clearPartyFilter" style="padding:2px 7px;font-size:11px;margin-left:6px">সব দেখুন</button>`;
-  }else{
-    $('txFilterLabel').innerHTML='';
-  }
+  const filterChips=[];
+  if(selectedSrFilter) filterChips.push(`SR: <strong>${esc(selectedSrFilter)}</strong>`);
+  if(selectedPartyFilter) filterChips.push(`পার্টি: <strong>${esc(selectedPartyFilter)}</strong>`);
+  $('txFilterLabel').innerHTML=filterChips.length
+    ? `${filterChips.join(' • ')} <button class="secondary" id="clearPartyFilter" style="padding:2px 7px;font-size:11px;margin-left:6px">ফিল্টার ক্লিয়ার</button>`
+    : '';
 
   $('dueTxList').innerHTML=txList.length
     ? txList.map(entry=>`
@@ -1070,13 +1272,14 @@ function renderDueLedger(){
         <div>
           ${entry.memo?`<span class="badge-memo" style="margin-right:6px">মেমো #${esc(entry.memo)}</span>`:''}
           <strong>${esc(entry.party)}</strong>
+          ${entry.sr?`<span class="badge-sr" style="margin-left:6px">SR: ${esc(entry.sr)}</span>`:''}
           <span class="${entry.type==='paid'?'badge-paid':'badge-due'}" style="margin-left:6px">${entry.type==='paid'?'জমা':'বাকি'}</span>
           <div style="font-size:11px;color:var(--muted);margin-top:3px">${esc(entry.date)}${entry.note?' • '+esc(entry.note):''}</div>
         </div>
         <div style="display:flex;align-items:center;gap:6px">
           <strong class="${entry.type==='paid'?'num':'num-red'}">${entry.type==='paid'?'-':'+'}${money(entry.amount)}</strong>
-          ${entry.type!=='paid'?`<button type="button" class="green" style="padding:4px 7px;font-size:11px" data-paymemo="${esc(entry.party)}" data-memono="${esc(entry.memo||'')}">জমা</button>`:''}
-          <button type="button" class="danger" style="padding:3px 7px;font-size:11px" data-deldue="${entry.id}">×</button>
+          ${entry.type!=='paid'?`<button class="green" style="padding:4px 7px;font-size:11px" data-paymemo="${esc(entry.party)}" data-memono="${esc(entry.memo||'')}" data-sr="${esc(entry.sr||'')}">জমা</button>`:''}
+          <button class="danger" style="padding:3px 7px;font-size:11px" data-deldue="${entry.id}">×</button>
         </div>
       </div>`).join('')
     : '<div class="hint">এই মেমো বা ফিল্টারে কোনো লেনদেন পাওয়া যায়নি।</div>';
@@ -1088,15 +1291,16 @@ function renderLowStockAlert(dayData, limit){
     .filter(item=>item.closing<=limit);
 
   const box=$('lowAlertBox');
-  if($('dashLowCount')) $('dashLowCount').textContent=lowItems.length;
   if(lowItems.length){
     box.classList.add('show');
     $('lowAlertCount').textContent=lowItems.length;
+    if($('dashLowCount')) $('dashLowCount').textContent=lowItems.length;
     $('lowAlertChips').innerHTML=lowItems
       .map(item=>`<span class="chip">${esc(item.p.name)}: ${item.closing} টি</span>`)
       .join('');
   }else{
     box.classList.remove('show');
+    if($('dashLowCount')) $('dashLowCount').textContent='0';
   }
 }
 
@@ -1173,7 +1377,7 @@ function drawChart(dayData, limit){
   const dpr=window.devicePixelRatio||1;
   const rect=canvas.getBoundingClientRect();
   const w=Math.max(300,rect.width||700);
-  const h=Math.max(200,rect.height||250);
+  const h=Math.max(200,rect.height||260);
   canvas.width=w*dpr;
   canvas.height=h*dpr;
   ctx.scale(dpr,dpr);
@@ -1219,9 +1423,9 @@ function drawChart(dayData, limit){
     const y=padTop+plotH-bh;
     const isLow=it.closing<=limit;
 
-    ctx.fillStyle=isLow?'#ef4444':'#146c5c';
+    ctx.fillStyle=isLow?'#ef4444':'#315efb';
     ctx.beginPath();
-    ctx.rect(x,y,barW,bh);
+    ctx.roundRect(x,y,barW,bh,[5,5,0,0]);
     ctx.fill();
 
     if(it.closing>0){
@@ -1315,6 +1519,7 @@ function render(preserveFocus=true){
     tr.innerHTML=`
       <td class="name">
         <input type="text" enterkeyhint="next" aria-label="Product name" value="${esc(p.name)}" data-prod="${p.id}" data-key="name">
+        ${isLow?'<span class="badge-low">LOW</span>':''}
       </td>
       <td><input type="number" enterkeyhint="next" step="0.01" value="${p.dp}" data-prod="${p.id}" data-key="dp"></td>
       <td><input type="number" enterkeyhint="next" step="0.01" value="${p.tp}" data-prod="${p.id}" data-key="tp"></td>
@@ -1326,7 +1531,7 @@ function render(preserveFocus=true){
       <td class="num-blue" data-cell="closingDP">${money(closingDPVal)}</td>
       <td class="num-muted" data-cell="totalSale">${money(totalSale)}</td>
       <td class="num" data-cell="profit">${money(profit)}</td>
-      <td><button type="button" class="danger" data-delete="${p.id}">মুছুন</button></td>
+      <td><button class="danger" data-delete="${p.id}">মুছুন</button></td>
     `;
     body.appendChild(tr);
   });
@@ -1343,6 +1548,7 @@ function render(preserveFocus=true){
   $('todayDamageAmt').textContent=money(totalDmgDP);
   $('today').textContent=d;
 
+  renderTeamUI();
   populateProductSelects();
   renderLowStockAlert(dayData,limit);
   renderSalesReport(dayData);
@@ -1351,7 +1557,14 @@ function render(preserveFocus=true){
   renderDueLedger();
   if(activePage==='dashboard') drawChart(dayData,limit);
 
-  $('printMeta').textContent=`তারিখ: ${d} | মোট পণ্য: ${state.products.length} | Closing: ${totalClosing} | Closing দাম (DP): ${money(totalDPVal)} | মোট বিক্রয়: ${$('todaySalesAmt').textContent} | লাভ: ${$('todayProfitAmt').textContent} | নিট বকেয়া: ${$('dashTotalDue').textContent}`;
+  const team=getTeam();
+  const teamMeta=[
+    team.dbPoint ? `DB Point: ${team.dbPoint}` : '',
+    team.manager ? `Manager: ${team.manager}` : '',
+    team.srs.length ? `SRs: ${team.srs.join(', ')}` : ''
+  ].filter(Boolean).join(' | ');
+
+  $('printMeta').textContent=`${teamMeta ? teamMeta+' | ' : ''}তারিখ: ${d} | মোট পণ্য: ${state.products.length} | Closing: ${totalClosing} | Closing দাম (DP): ${money(totalDPVal)} | মোট বিক্রয়: ${$('todaySalesAmt').textContent} | লাভ: ${$('todayProfitAmt').textContent} | নিট বকেয়া: ${$('dashTotalDue').textContent}`;
   save();
   restoreFocus(focusInfo);
 }
@@ -1543,9 +1756,11 @@ $('dmgLog').addEventListener('click',e=>{
   render(false);
 });
 
+// Due Ledger Events
 $('dueAddBtn').onclick=()=>{
   const memo=$('dueMemo').value.trim();
   const party=$('dueParty').value.trim();
+  const sr=$('dueSr').value.trim();
   const type=$('dueType').value;
   const amount=val($('dueAmount').value);
   const note=$('dueNote').value.trim();
@@ -1559,6 +1774,7 @@ $('dueAddBtn').onclick=()=>{
     date:currentDate(),
     memo,
     party,
+    sr,
     type,
     amount,
     note
@@ -1588,6 +1804,9 @@ $('partySummaryRows').addEventListener('click',e=>{
 $('txFilterLabel').addEventListener('click',e=>{
   if(e.target.id==='clearPartyFilter'){
     selectedPartyFilter='';
+    selectedSrFilter='';
+    if($('dashSrFilter')) $('dashSrFilter').value='';
+    if($('ledgerSrFilter')) $('ledgerSrFilter').value='';
     renderDueLedger();
   }
 });
@@ -1596,8 +1815,10 @@ $('dueTxList').addEventListener('click',e=>{
   const payMemoParty=e.target.dataset.paymemo;
   if(payMemoParty){
     const memoNo=e.target.dataset.memono || '';
+    const srName=e.target.dataset.sr || '';
     $('dueParty').value=payMemoParty;
     $('dueMemo').value=memoNo;
+    if(srName && [...$('dueSr').options].some(o=>o.value===srName)) $('dueSr').value=srName;
     $('dueType').value='paid';
     $('dueAmount').focus();
     return;
@@ -1610,6 +1831,73 @@ $('dueTxList').addEventListener('click',e=>{
     render(false);
   }
 });
+
+function setSrFilterValue(srVal){
+  selectedSrFilter=srVal||'';
+  if($('dashSrFilter')) $('dashSrFilter').value=selectedSrFilter;
+  if($('ledgerSrFilter')) $('ledgerSrFilter').value=selectedSrFilter;
+  renderDueLedger();
+}
+
+if($('dashSrFilter')) $('dashSrFilter').addEventListener('change',e=>setSrFilterValue(e.target.value));
+if($('ledgerSrFilter')) $('ledgerSrFilter').addEventListener('change',e=>setSrFilterValue(e.target.value));
+
+// Team Modal Events
+if($('openTeamBtnDash')) $('openTeamBtnDash').onclick=openTeamModal;
+if($('openTeamBtnSide')) $('openTeamBtnSide').onclick=openTeamModal;
+if($('openTeamBtnReport')) $('openTeamBtnReport').onclick=openTeamModal;
+if($('closeTeamModalBtn')) $('closeTeamModalBtn').onclick=closeTeamModal;
+if($('cancelTeamModalBtn')) $('cancelTeamModalBtn').onclick=closeTeamModal;
+
+if($('teamModal')){
+  $('teamModal').addEventListener('click',e=>{
+    if(e.target===$('teamModal')) closeTeamModal();
+  });
+}
+
+if($('addSrBtn')){
+  $('addSrBtn').onclick=()=>{
+    const name=($('newSrInput').value||'').trim();
+    if(!name) return;
+    if(!draftTeam.srs.includes(name)){
+      draftTeam.srs.push(name);
+      renderModalSrChips(draftTeam.srs);
+    }
+    $('newSrInput').value='';
+    $('newSrInput').focus();
+  };
+}
+
+if($('newSrInput')){
+  $('newSrInput').addEventListener('keydown',e=>{
+    if(e.key==='Enter'){
+      e.preventDefault();
+      $('addSrBtn').click();
+    }
+  });
+}
+
+if($('srListContainer')){
+  $('srListContainer').addEventListener('click',e=>{
+    const idx=e.target.dataset.rmsr;
+    if(idx===undefined) return;
+    draftTeam.srs.splice(Number(idx),1);
+    renderModalSrChips(draftTeam.srs);
+  });
+}
+
+if($('saveTeamModalBtn')){
+  $('saveTeamModalBtn').onclick=()=>{
+    state.team=normalizeTeam({
+      dbPoint:$('dbPointInput').value,
+      manager:$('managerNameInput').value,
+      srs:draftTeam.srs
+    });
+    closeTeamModal();
+    save();
+    render(false);
+  };
+}
 
 $('ledgerOnlyDueBtn').onclick=()=>{
   ledgerPartyFilter='due';
@@ -1684,14 +1972,15 @@ if($('memoMatchBox')){
     const payMemoParty=e.target.dataset.paymemo;
     if(payMemoParty){
       const memoNo=e.target.dataset.memono || '';
+      const srName=e.target.dataset.sr || '';
       $('dueParty').value=payMemoParty;
       $('dueMemo').value=memoNo;
+      if(srName && [...$('dueSr').options].some(o=>o.value===srName)) $('dueSr').value=srName;
       $('dueType').value='paid';
       $('dueAmount').focus();
     }
   });
 }
-
 $('lowLimit').addEventListener('change',()=>render(true));
 window.addEventListener('resize',()=>{
   if(activePage==='dashboard') drawChart(ensureDay(currentDate()),Math.max(0,val($('lowLimit').value)));
@@ -1743,6 +2032,7 @@ $('importFile').onchange=async e=>{
       if(!state.purchases) state.purchases={};
       if(!state.damages) state.damages={};
       if(!Array.isArray(state.dues)) state.dues=[];
+      state.team=normalizeTeam(state.team);
       if(!state.activePage) state.activePage='dashboard';
       if(!state.topMode) state.topMode='day';
       $('lowLimit').value=state.lowStockLimit;
@@ -1765,7 +2055,11 @@ $('importFile').onchange=async e=>{
 $('csv').onclick=()=>{
   const d=currentDate();
   const dayData=ensureDay(d);
-  const lines=[['Product','DP','TP','Opening','Primary','Secondary','Damage','Closing','Closing_Value_DP','Total_Sales','Profit']];
+  const team=getTeam();
+  const lines=[
+    ['DB_Point',team.dbPoint,'Manager',team.manager,'SRs',team.srs.join(' / '),'Date',d],
+    ['Product','DP','TP','Opening','Primary','Secondary','Damage','Closing','Closing_Value_DP','Total_Sales','Profit']
+  ];
   state.products.forEach(p=>{
     const x=dayData[p.id]||{};
     const cl=calc(x);
@@ -1775,23 +2069,29 @@ $('csv').onclick=()=>{
     const profit=sec*(val(p.tp)-val(p.dp));
     lines.push([p.name,p.dp,p.tp,val(x.opening),val(x.primary),sec,val(x.damage),cl,clDP.toFixed(2),totalSale.toFixed(2),profit.toFixed(2)]);
   });
-  const csv='\uFEFF'+lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const csv='﻿'+lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
   download('stock-'+d+'.csv',csv,'text/csv;charset=utf-8');
 };
 
 $('dueCsv').onclick=()=>{
-  const lines=[['Date','Memo_No','Party','Type','Amount','Note']];
+  const team=getTeam();
+  const lines=[
+    ['DB_Point',team.dbPoint,'Manager',team.manager,'SRs',team.srs.join(' / ')],
+    ['Date','Memo_No','Party','SR','Type','Amount','Note']
+  ];
   (state.dues||[]).forEach(item=>{
-    lines.push([item.date,item.memo||'',item.party,item.type==='paid'?'Paid':'Due',val(item.amount).toFixed(2),item.note||'']);
+    lines.push([item.date,item.memo||'',item.party,item.sr||'',item.type==='paid'?'Paid':'Due',val(item.amount).toFixed(2),item.note||'']);
   });
-  const csv='\uFEFF'+lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const csv='﻿'+lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
   download('due-ledger-'+currentDate()+'.csv',csv,'text/csv;charset=utf-8');
 };
 
 $('reset').onclick=()=>{
   if(confirm('সব পণ্য, হিসাব ও বকেয়া লেজার মুছে নতুন করে শুরু করবেন? আগে Export করে রাখুন।')){
+    const keepTeam=getTeam();
     localStorage.removeItem(KEY);
     state=load();
+    state.team=keepTeam;
     $('lowLimit').value=state.lowStockLimit;
     $('date').value=today;
     topMode=state.topMode;
@@ -1809,29 +2109,13 @@ function download(name,data,type){
   URL.revokeObjectURL(u);
 }
 
-if($('sideAddProductBtn')){
-  $('sideAddProductBtn').onclick=()=>{$('add').click()};
-}
-if($('sideExportBtn')){
-  $('sideExportBtn').onclick=()=>{$('export').click()};
-}
-
+if($('openDrawerBtn')) $('openDrawerBtn').onclick=()=>$('sidebar').classList.add('open');
+if($('closeDrawerBtn')) $('closeDrawerBtn').onclick=()=>$('sidebar').classList.remove('open');
+if($('sideAddProductBtn')) $('sideAddProductBtn').onclick=()=>$('add').click();
+if($('sideExportBtn')) $('sideExportBtn').onclick=()=>$('export').click();
 document.addEventListener('click',e=>{
-  const navBtn=e.target.closest('.nav-btn');
-  if(navBtn && navBtn.dataset.page){
-    e.preventDefault();
-    openPage(navBtn.dataset.page);
-    return;
-  }
-
-  const sb=document.getElementById('sidebar');
-  if(
-    sb &&
-    sb.classList.contains('open') &&
-    !e.target.closest('#sidebar') &&
-    !e.target.closest('#openDrawerBtn')
-  ){
-    sb.classList.remove('open');
+  if(!e.target.closest('#sidebar') && !e.target.closest('#openDrawerBtn') && $('sidebar')){
+    $('sidebar').classList.remove('open');
   }
 });
 

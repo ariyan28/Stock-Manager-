@@ -22,26 +22,38 @@ jobs:
       - name: Auto Accept Android SDK Licenses
         run: |
           mkdir -p "$ANDROID_HOME/licenses"
-          # Standard SDK licenses
           echo "24333f8a63b6825ea9c5514f83c2829b004d1fee" > "$ANDROID_HOME/licenses/android-sdk-license"
           echo "84831b9409646a918e30573bab4c9c91346d8abd" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
           echo "d97545b1c440a089be14fa09481970e9287cd730" > "$ANDROID_HOME/licenses/intel-android-extra-license"
 
-      - name: Apply app icon from assets/logo.png
+      - name: Apply App Icon
         run: |
+          # assets ফোল্ডারে logo.png থাকলে সেটি সব mipmap ফোল্ডারে কপি হবে
           if [ -f "android/app/src/main/assets/logo.png" ]; then
+            echo "custom logo found, applying icon..."
             for dir in android/app/src/main/res/mipmap-*; do
               mkdir -p "$dir"
               cp "android/app/src/main/assets/logo.png" "$dir/ic_launcher.png"
               cp "android/app/src/main/assets/logo.png" "$dir/ic_launcher_round.png"
             done
+          else
+            echo "custom logo not found in assets. using default icons."
           fi
 
-      - name: Build Debug APK
+      - name: Make Gradle Wrapper Executable
         working-directory: android
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --info
+          if [ -f "gradlew" ]; then
+            chmod +x gradlew
+          else
+            echo "gradlew not found, using system gradle or trying to generate wrapper"
+            gradle wrapper
+            chmod +x gradlew
+          fi
+
+      - name: Build Debug APK with Gradle
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon --info
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4

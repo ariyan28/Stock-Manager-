@@ -3,38 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102a43">
-<title>Stock Manager Pro — Modern UI</title>
+<meta name="theme-color" content="#091628">
+<title>Stockly — Luxury Distribution &amp; Memo Manager</title>
 <style>
 :root{
-  --bg:#f4f7f6;
+  --bg:#eef2f9;
   --surface:#ffffff;
-  --surface-2:#f8faf9;
-  --sidebar:#0a2c27;
-  --sidebar-hover:#123d36;
-  --sidebar-active:#c7e86b;
-  --sidebar-active-ink:#0b2622;
-  --ink:#10221f;
-  --muted:#64748b;
-  --line:#e5eae8;
-  --accent:#146c5c;
-  --lime:#bfe65a;
-  --lime-ink:#0e2923;
-  --ok:#16a34a;
-  --ok-bg:#dcfce7;
+  --surface-2:#f8fafc;
+  --sidebar:#071324;
+  --sidebar-hover:#112642;
+  --ink:#0b1324;
+  --muted:#5b6b84;
+  --line:#e2e8f0;
+  --ok:#059669;
   --warn:#d97706;
-  --warn-bg:#fef3c7;
-  --bad:#dc2626;
-  --bad-bg:#fee2e2;
-  --blue:#1d4ed8;
-  --blue-bg:#eff6ff;
-  --radius:16px;
-  --shadow:0 4px 18px rgba(15,34,31,.04);
+  --bad:#e11d48;
+  --blue:#2563eb;
+  --radius:18px;
+  --shadow:0 12px 30px -8px rgba(15,23,42,.10), 0 4px 10px -4px rgba(15,23,42,.04);
+  --shadow-lg:0 20px 40px -12px rgba(30,27,75,.18);
 }
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:var(--bg);
+  background:
+    radial-gradient(circle at 90% 4%, rgba(124,58,237,.13), transparent 36%),
+    radial-gradient(circle at 12% 14%, rgba(245,158,11,.13), transparent 38%),
+    radial-gradient(circle at 50% 95%, rgba(16,185,129,.08), transparent 45%),
+    var(--bg);
   color:var(--ink);
   font-family:Inter,system-ui,-apple-system,"Noto Sans Bengali",sans-serif;
   line-height:1.45;
@@ -42,14 +38,16 @@ body{
 
 .app-shell{
   display:grid;
-  grid-template-columns:236px 1fr;
+  grid-template-columns:242px 1fr;
   min-height:100vh;
 }
 
-/* Left Sidebar */
+/* Luxury Sidebar */
 .sidebar{
-  background:var(--sidebar);
-  color:#d9e7e4;
+  background:
+    radial-gradient(circle at top left, rgba(245,158,11,.16), transparent 45%),
+    linear-gradient(180deg,#060f1d 0%,#0b1d36 55%,#091628 100%);
+  color:#e2e8f0;
   padding:18px 14px;
   display:flex;
   flex-direction:column;
@@ -58,226 +56,341 @@ body{
   top:0;
   height:100vh;
   z-index:40;
+  border-right:1px solid rgba(255,255,255,.07);
 }
-.side-top{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 18px}
+.side-top{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:10px}
 .side-brand{display:flex;align-items:center;gap:10px}
 .side-mark{
-  width:32px;height:32px;border-radius:10px;
-  background:var(--lime);color:var(--lime-ink);
-  display:grid;place-items:center;font-weight:900;font-size:17px;
+  width:36px;height:36px;border-radius:12px;
+  background:linear-gradient(135deg,#fde047 0%,#f59e0b 55%,#ea580c 100%);
+  color:#0b1324;
+  display:grid;place-items:center;font-weight:900;font-size:18px;
+  box-shadow:0 6px 18px rgba(245,158,11,.42);
 }
-.side-name{font-weight:800;font-size:17px;color:#fff;letter-spacing:-.3px}
+.side-name{
+  font-weight:900;font-size:18px;letter-spacing:-.3px;
+  background:linear-gradient(90deg,#ffffff 0%,#fde68a 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
 .side-group-label{
-  font-size:11px;text-transform:uppercase;letter-spacing:.6px;
-  color:#7da39c;padding:12px 10px 6px;font-weight:700;
+  font-size:10.5px;text-transform:uppercase;letter-spacing:.9px;
+  color:#94a3b8;padding:10px 10px 6px;font-weight:800;
 }
-.side-nav{display:flex;flex-direction:column;gap:4px}
+.side-nav{display:flex;flex-direction:column;gap:5px}
 .nav-btn{
-  width:100%;border:0;background:transparent;color:#cde0dc;
-  padding:10px 12px;border-radius:11px;font-size:13px;font-weight:600;
+  width:100%;border:1px solid transparent;background:transparent;color:#cbd5e1;
+  padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600;
   display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left;
-  transition:.15s;
+  transition:all .18s ease;
 }
-.nav-btn:hover{background:var(--sidebar-hover);color:#fff}
+.nav-btn:hover{background:var(--sidebar-hover);color:#fff;transform:translateX(2px)}
 .nav-btn.active{
-  background:var(--sidebar-active);color:var(--sidebar-active-ink);font-weight:800;
+  background:linear-gradient(135deg,#fde047 0%,#f59e0b 100%);
+  color:#0f172a;font-weight:800;
+  box-shadow:0 8px 20px rgba(245,158,11,.32);
 }
 
-.side-promo{
-  margin-top:14px;
-  background:#113b34;
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:15px;
-  padding:14px;
-}
-.side-promo-badge{
-  width:30px;height:30px;border-radius:9px;background:rgba(199,232,107,.16);
-  color:var(--lime);display:grid;place-items:center;font-size:15px;margin-bottom:8px;
-}
-.side-promo h4{margin:0 0 4px;color:#fff;font-size:13.5px;font-weight:800}
-.side-promo p{margin:0 0 10px;color:#9fc0ba;font-size:11.5px;line-height:1.45}
-.side-promo-btn{
-  width:100%;border:0;border-radius:10px;padding:9px 10px;
-  background:var(--lime);color:var(--lime-ink);font-weight:800;font-size:12.5px;cursor:pointer;
-}
-.side-promo-btn:hover{filter:brightness(.97)}
-
-.side-footer{padding-top:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:4px}
+.side-footer{padding-top:12px;border-top:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:4px}
 .side-mini-btn{
-  width:100%;border:0;background:transparent;color:#9fc0ba;
+  width:100%;border:0;background:transparent;color:#cbd5e1;
   padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:600;
   display:flex;align-items:center;gap:9px;cursor:pointer;text-align:left;
+  transition:.15s;
 }
-.side-mini-btn:hover{background:var(--sidebar-hover);color:#fff}
+.side-mini-btn:hover{background:var(--sidebar-hover);color:#fde68a}
 
 /* Main Content */
 .main-col{min-width:0;display:flex;flex-direction:column}
 
 .topbar{
-  background:var(--surface);
-  border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(245,243,255,.94) 50%,rgba(255,251,235,.94) 100%);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #e2e8f0;
   padding:12px 22px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   position:sticky;top:0;z-index:25;
 }
 .topbar-left{display:flex;align-items:center;gap:10px}
 .drawer-toggle{
-  display:none;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
-  border-radius:10px;padding:8px 10px;font-size:15px;cursor:pointer;
+  display:none;border:1px solid #cbd5e1;background:#fff;color:var(--ink);
+  border-radius:11px;padding:8px 11px;font-size:15px;cursor:pointer;
+  box-shadow:0 2px 6px rgba(15,23,42,.06);
 }
-.page-heading{margin:0;font-size:18px;font-weight:800;letter-spacing:-.3px}
-.page-sub{margin:1px 0 0;font-size:12px;color:var(--muted)}
-
-.topbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.top-search{position:relative;width:250px}
-.top-search input{
-  width:100%;padding:8px 12px 8px 32px;border-radius:10px;
-  border:1px solid var(--line);background:var(--surface-2);font-size:12.5px;color:var(--ink);outline:none;
+.page-heading{
+  margin:0;font-size:18.5px;font-weight:900;letter-spacing:-.35px;
+  background:linear-gradient(90deg,#0f172a 0%,#4338ca 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
-.top-search input:focus{border-color:var(--accent);background:#fff}
-.top-search-ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted);pointer-events:none}
+.page-sub{margin:1px 0 0;font-size:12px;color:var(--muted);font-weight:500}
 
+/* Daily Stock Local Toolbar */
+.stock-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#f8faff 0%,#fffbeb 100%);
+  border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin-bottom:12px;
+}
+.stock-toolbar-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .date-chip{
-  display:flex;align-items:center;gap:6px;background:var(--surface-2);
-  border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:12px;
+  display:flex;align-items:center;gap:6px;background:#fff;
+  border:1px solid #cbd5e1;border-radius:11px;padding:4px 9px;font-size:12px;
+  box-shadow:0 2px 6px rgba(15,23,42,.04);
 }
 .date-chip input[type="date"]{
   border:0;background:transparent;padding:3px 4px;font-size:12px;font-weight:700;color:var(--ink);width:auto;
 }
 .limit-chip{
-  display:flex;align-items:center;gap:5px;background:var(--surface-2);
-  border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:12px;color:var(--muted);font-weight:700;
+  display:flex;align-items:center;gap:5px;background:#fff;
+  border:1px solid #cbd5e1;border-radius:11px;padding:4px 9px;font-size:12px;color:var(--muted);font-weight:700;
+  box-shadow:0 2px 6px rgba(15,23,42,.04);
 }
 .limit-chip input[type="number"]{
-  width:56px;border:1px solid #dbe2e0;border-radius:7px;padding:3px 6px;font-size:12px;font-weight:700;color:var(--ink);background:#fff;
+  width:54px;border:1px solid #cbd5e1;border-radius:7px;padding:3px 6px;font-size:12px;font-weight:800;color:var(--ink);background:#f8fafc;
 }
 
-.content-wrap{padding:18px 22px 52px;max-width:1380px;width:100%;margin:0 auto}
+.content-wrap{padding:18px 22px 54px;max-width:1440px;width:100%;margin:0 auto}
 .page{display:none}
 .page.active{display:block}
 
-/* Dashboard Team Bar */
+/* Gorgeous DB Point Hero Card */
 .dash-team-bar{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
-  background:var(--surface);border:1px solid var(--line);border-radius:15px;
-  padding:12px 16px;margin-bottom:14px;box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+  display:flex;flex-direction:column;gap:12px;
+  background:
+    radial-gradient(circle at 95% 15%, rgba(245,158,11,.18), transparent 42%),
+    radial-gradient(circle at 10% 90%, rgba(99,102,241,.14), transparent 45%),
+    linear-gradient(135deg,#ffffff 0%,#f8f7ff 52%,#fffbeb 100%);
+  border:1px solid #ddd6fe;
+  border-left:6px solid #f59e0b;
+  border-radius:18px;padding:16px 18px;margin-bottom:16px;
+  box-shadow:var(--shadow-lg);
 }
-.dash-team-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:var(--ink)}
+.dash-team-meta{display:flex;flex-direction:column;gap:9px;width:100%}
+.db-hero-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.db-hero-badge{
+  font-size:10.5px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;
+  background:linear-gradient(135deg,#1e1b4b 0%,#4338ca 100%);
+  color:#fde68a;
+  padding:4px 10px;border-radius:999px;flex-shrink:0;
+  box-shadow:0 4px 10px rgba(67,56,202,.25);
+}
+.db-hero-title{
+  font-size:21px;font-weight:900;letter-spacing:-.35px;line-height:1.25;
+  background:linear-gradient(90deg,#1e1b4b 0%,#7c3aed 60%,#b45309 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  word-break:break-word;
+}
+.team-sub-row{display:flex;flex-direction:column;gap:7px;width:100%}
 .team-pill{
-  background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
-  padding:4px 10px;font-size:12px;font-weight:700;color:#134e44;
+  display:block;width:100%;
+  background:linear-gradient(90deg,#eff6ff 0%,#eef2ff 100%);
+  border:1px solid #c7d2fe;border-radius:11px;
+  padding:7px 12px;font-size:12.5px;font-weight:700;color:#1e3a8a;
+  line-height:1.45;
 }
-.dash-team-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.dash-team-actions select{width:auto;min-width:140px;padding:7px 10px;font-size:12.5px}
+.team-pill.sr-pill{
+  background:linear-gradient(90deg,#ecfdf5 0%,#f0fdfa 100%);
+  border-color:#a7f3d0;color:#065f46;
+}
+.dash-team-actions{
+  display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;
+  padding-top:6px;border-top:1px dashed #cbd5e1;
+}
+.dash-team-actions select{
+  flex:1;min-width:140px;padding:8px 11px;font-size:12.5px;font-weight:700;
+  background:#fff;border-color:#c7d2fe;
+}
 
-/* Alert Box */
+/* Alert Boxes */
 .alert-box{
-  display:none;background:var(--bad-bg);border:1px solid #fecaca;color:#991b1b;
-  border-radius:14px;padding:12px 14px;margin-bottom:16px;
+  display:none;background:linear-gradient(90deg,#fff1f2 0%,#ffe4e6 100%);
+  border:1px solid #fda4af;color:#9f1239;
+  border-radius:15px;padding:12px 15px;margin-bottom:14px;
+  box-shadow:0 6px 18px rgba(225,29,72,.08);
+}
+.alert-box.warn{
+  background:linear-gradient(90deg,#fffbeb 0%,#fef3c7 100%);
+  border-color:#fcd34d;color:#92400e;
 }
 .alert-box.show{display:block}
 .alert-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-.chip{background:#fff;border:1px solid #fca5a5;color:#b91c1c;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.chip{background:#fff;border:1px solid #fda4af;color:#be123c;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.chip.warn{border-color:#fcd34d;color:#b45309}
+
+/* Quick Sale Multi-Product Luxury Card */
+.quick-sale-card{
+  background:
+    radial-gradient(circle at top right, rgba(253,224,71,.22), transparent 42%),
+    linear-gradient(130deg,#1e1b4b 0%,#4338ca 48%,#0f766e 100%);
+  color:#fff;border-radius:18px;padding:16px;margin-bottom:16px;
+  box-shadow:0 16px 32px -10px rgba(30,27,75,.32);
+  border:1px solid rgba(255,255,255,.16);
+}
+.quick-sale-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.quick-sale-head h3{margin:0;font-size:15px;font-weight:800;display:flex;align-items:center;gap:7px;letter-spacing:-.2px}
+.qs-total-pill{
+  background:rgba(253,224,71,.18);border:1px solid rgba(253,224,71,.45);
+  color:#fef08a;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;
+}
+.quick-sale-grid{
+  display:grid;grid-template-columns:1.7fr .75fr auto;gap:8px;align-items:end;
+}
+.quick-sale-meta{
+  display:grid;grid-template-columns:1fr 1.2fr .9fr auto;gap:8px;align-items:end;
+  margin-top:11px;padding-top:11px;border-top:1px dashed rgba(255,255,255,.25);
+}
+.quick-sale-card label{color:#e0e7ff;font-size:11px;margin-bottom:4px;font-weight:700}
+.quick-sale-card input,.quick-sale-card select{
+  background:rgba(255,255,255,.97);border:0;color:#0f172a;padding:8.5px 11px;font-size:12.5px;font-weight:600;
+  border-radius:10px;
+}
+.qs-items-box{
+  margin-top:11px;background:rgba(9,16,34,.35);border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:6px;
+}
+.qs-item-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:rgba(255,255,255,.97);color:#0f172a;border-radius:10px;padding:7px 11px;font-size:12.5px;
+  box-shadow:0 3px 8px rgba(0,0,0,.08);
+}
+
+/* Multi-item Batch Box inside Purchase & Damage Cards */
+.batch-add-row{
+  display:grid;grid-template-columns:1.8fr .85fr auto;gap:8px;align-items:end;margin-top:10px;
+}
+.batch-cart-box{
+  margin-top:10px;background:#f8fafc;border:1px dashed #cbd5e1;
+  border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:6px;
+}
+.batch-item-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:6px 10px;font-size:12.5px;
+}
+.batch-submit-row{
+  display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-top:10px;
+}
 
 /* Top 3 KPI Row */
-.kpi-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.kpi-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
 .kpi-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:15px;
-  padding:15px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
+  background:linear-gradient(165deg,#ffffff 0%,#f8fafc 100%);
+  border:1px solid #e2e8f0;border-top:4px solid #10b981;
+  border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
+  transition:transform .16s ease, box-shadow .16s ease;
 }
+.kpi-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.kpi-card:nth-child(2){border-top-color:#f59e0b;background:linear-gradient(165deg,#ffffff 0%,#fffbeb 100%)}
+.kpi-card:nth-child(3){border-top-color:#f43f5e;background:linear-gradient(165deg,#ffffff 0%,#fff1f2 100%)}
 .kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .kpi-label-group{display:flex;align-items:center;gap:9px}
 .kpi-ico{
-  width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:15px;font-weight:700;
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;font-weight:700;
 }
-.kpi-ico.g{background:#e8f5ee;color:#146c5c}
-.kpi-ico.y{background:#fef6e4;color:#c27803}
-.kpi-ico.r{background:#feeceb;color:#c81e1e}
+.kpi-ico.g{background:#d1fae5;color:#047857}
+.kpi-ico.y{background:#fef3c7;color:#b45309}
+.kpi-ico.r{background:#ffe4e6;color:#be123c}
 .kpi-title{font-size:13px;font-weight:700;color:#334155}
-.kpi-val{font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
+.kpi-val{font-size:24px;font-weight:900;letter-spacing:-.5px;color:var(--ink)}
 .kpi-sub{font-size:11.5px;color:var(--muted)}
 
 /* Ledger Summary Row */
 .summary{display:grid;gap:14px;margin-bottom:16px}
 .stat{
-  background:var(--surface);border:1px solid var(--line);border-radius:15px;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
   padding:15px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;
 }
 .stat small{font-size:12px;font-weight:700;color:var(--muted)}
-.stat b{font-size:22px;font-weight:800;letter-spacing:-.4px}
+.stat b{font-size:22px;font-weight:900;letter-spacing:-.4px}
+.stat.red{border-bottom:4px solid #f43f5e;background:linear-gradient(165deg,#ffffff 0%,#fff1f2 100%)}
 .stat.red b{color:var(--bad)}
+.stat.green{border-bottom:4px solid #10b981;background:linear-gradient(165deg,#ffffff 0%,#ecfdf5 100%)}
 .stat.green b{color:var(--ok)}
+.stat.blue{border-bottom:4px solid var(--blue);background:linear-gradient(165deg,#ffffff 0%,#eff6ff 100%)}
 .stat.blue b{color:var(--blue)}
 .stat .sub{font-size:11.5px;color:var(--muted)}
 
-/* 4-Column Metric / Category Grid */
-.metric-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+/* 4-Column Metric Grid */
+.metric-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .m-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:13px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;min-height:106px;
+  background:var(--surface);border:1px solid #e2e8f0;border-radius:16px;
+  padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;min-height:110px;
+  transition:transform .16s ease;
 }
+.m-card:hover{transform:translateY(-2px)}
+.m-card:nth-child(2){background:linear-gradient(155deg,#ffffff 0%,#eff6ff 100%);border-color:#bfdbfe}
+.m-card:nth-child(3){background:linear-gradient(155deg,#ffffff 0%,#ecfdf5 100%);border-color:#a7f3d0}
+.m-card:nth-child(4){background:linear-gradient(155deg,#ffffff 0%,#fff1f2 100%);border-color:#fecdd3}
 .m-card.featured{
-  background:linear-gradient(145deg,#0d3b34 0%,#124e44 100%);
-  border-color:#0d3b34;color:#fff;
+  background:linear-gradient(145deg,#1e1b4b 0%,#4338ca 60%,#0f766e 100%);
+  border-color:#312e81;color:#fff;
+  box-shadow:0 14px 28px -8px rgba(67,56,202,.32);
 }
 .m-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .m-card-title{font-size:12.5px;font-weight:700;color:#334155}
-.m-card.featured .m-card-title{color:#e2f1ee}
+.m-card.featured .m-card-title{color:#e0e7ff}
 .m-badge{
-  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;
-  background:#f1f5f9;color:#334155;
+  width:27px;height:27px;border-radius:9px;display:grid;place-items:center;font-size:13px;
+  background:#e0e7ff;color:#3730a3;font-weight:800;
 }
-.m-card.featured .m-badge{background:var(--lime);color:var(--lime-ink);font-weight:900}
-.m-val{font-size:19px;font-weight:800;letter-spacing:-.3px}
+.m-card:nth-child(3) .m-badge{background:#d1fae5;color:#065f46}
+.m-card:nth-child(4) .m-badge{background:#ffe4e6;color:#9f1239}
+.m-card.featured .m-badge{background:linear-gradient(135deg,#fde047 0%,#f59e0b 100%);color:#0f172a;font-weight:900}
+.m-val{font-size:19.5px;font-weight:900;letter-spacing:-.35px}
 .m-card.featured .m-val{color:#fff}
 .m-foot{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:var(--muted)}
-.m-card.featured .m-foot{color:#b7dbd4}
-.pill-up{background:#dcfce7;color:#15803d;padding:1px 6px;border-radius:999px;font-weight:700}
-.pill-due{background:#fee2e2;color:#b91c1c;padding:1px 6px;border-radius:999px;font-weight:700}
+.m-card.featured .m-foot{color:#c7d2fe}
+.pill-up{background:#dcfce7;color:#15803d;padding:2px 7px;border-radius:999px;font-weight:800}
+.pill-due{background:#ffe4e6;color:#be123c;padding:2px 7px;border-radius:999px;font-weight:800}
 
 /* Cards & Panels */
 .card,.panel{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px;margin-bottom:16px;box-shadow:var(--shadow);
+  background:var(--surface);border:1px solid #e2e8f0;border-radius:var(--radius);
+  padding:17px;margin-bottom:16px;box-shadow:var(--shadow);
 }
 .panel h2,.card h2{
-  margin:0 0 10px;font-size:16px;font-weight:800;
+  margin:0 0 11px;font-size:16px;font-weight:800;color:#0f172a;
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
 }
-.grid-2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-bottom:16px}
+.grid-2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;margin-bottom:16px}
 .grid-2 .panel,.grid-2 .card{margin-bottom:0}
 .hint{font-size:12px;color:var(--muted);line-height:1.6}
 
 button{
-  border:0;border-radius:10px;padding:9px 13px;font-weight:700;font-size:12.5px;
-  cursor:pointer;background:var(--accent);color:#fff;transition:.15s;white-space:nowrap;
+  border:0;border-radius:11px;padding:9px 14px;font-weight:700;font-size:12.5px;
+  cursor:pointer;background:linear-gradient(135deg,#4f46e5 0%,#4338ca 100%);
+  color:#fff;transition:all .15s ease;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(67,56,202,.18);
 }
-button:hover{filter:brightness(.94)}
-button.lime-btn{background:var(--lime);color:var(--lime-ink);font-weight:800}
-button.secondary{background:#eef4f2;color:#134e44}
-button.secondary:hover{background:#dfece8}
-button.green{background:var(--ok);color:#fff}
-button.amber{background:var(--warn);color:#fff}
-button.danger{background:var(--bad-bg);color:var(--bad);padding:6px 10px}
-button.danger:hover{background:#fecaca}
+button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+button.lime-btn{
+  background:linear-gradient(135deg,#fde047 0%,#f59e0b 100%);
+  color:#0f172a;font-weight:900;
+  box-shadow:0 6px 16px rgba(245,158,11,.28);
+}
+button.secondary{background:#eef2ff;color:#3730a3;box-shadow:none}
+button.secondary:hover{background:#e0e7ff}
+button.green{background:linear-gradient(135deg,#10b981 0%,#059669 100%);color:#fff;box-shadow:0 4px 12px rgba(16,185,129,.22)}
+button.amber{background:linear-gradient(135deg,#f59e0b 0%,#d97706 100%);color:#fff;box-shadow:0 4px 12px rgba(217,119,6,.22)}
+button.danger{background:#ffe4e6;color:#be123c;padding:6px 10px;box-shadow:none}
+button.danger:hover{background:#fecdd3}
 
 input,select{
   width:100%;min-width:0;padding:9px 11px;border-radius:10px;
-  border:1px solid #d5dde0;background:var(--surface-2);color:var(--ink);font:inherit;outline:none;
+  border:1px solid #cbd5e1;background:var(--surface-2);color:var(--ink);font:inherit;outline:none;
 }
-input:focus,select:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(20,108,92,.12)}
+input:focus,select:focus{border-color:#6366f1;background:#fff;box-shadow:0 0 0 3px rgba(99,102,241,.14)}
 label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
 
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.table-wrap{max-width:100%;overflow-x:auto;border:1px solid #e2e8f0;border-radius:13px;margin-top:8px}
 table{width:100%;border-collapse:separate;border-spacing:0;min-width:980px;background:#fff}
 th,td{padding:10px 9px;border-bottom:1px solid #f1f5f9;text-align:left;font-size:13px}
 th{
-  background:#f8faf9;color:#64748b;font-size:11px;font-weight:800;
-  text-transform:uppercase;letter-spacing:.3px;position:sticky;top:0;z-index:1;
+  background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);color:#334155;font-size:11px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.35px;position:sticky;top:0;z-index:1;
 }
-tbody tr:hover{background:#f9fcfa}
+tbody tr:hover{background:#f8faff}
 tbody tr:last-child td{border-bottom:0}
-td input{padding:7px 8px;min-width:66px;background:#fff;border-color:#dde4e7}
+td input{padding:7px 8px;min-width:66px;background:#fff;border-color:#cbd5e1}
 td.name input{min-width:165px;font-weight:600}
 .readonly-cell{
   text-align:center;font-weight:700;color:#475569;
@@ -289,25 +402,38 @@ td.name input{min-width:165px;font-weight:600}
 .num-muted{text-align:right;color:#334155;font-weight:600}
 .empty{text-align:center;padding:24px;color:var(--muted)}
 
-.low-row{background:#fffafa !important}
+.low-row{background:#fff1f2 !important}
 .badge-low{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;background:#fee2e2;color:#b91c1c}
-.badge-due{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:#fee2e2;color:#b91c1c}
-.badge-paid{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:#dcfce7;color:#15803d}
-.badge-memo{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:800;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
-.badge-sr{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.badge-due{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:#ffe4e6;color:#be123c}
+.badge-partial{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:#fef3c7;color:#b45309}
+.badge-paid{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:#d1fae5;color:#047857}
+.badge-memo{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:800;background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd}
+.badge-sr{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;background:#ede9fe;color:#5b21b6;border:1px solid #ddd6fe}
 
-.inline-form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:9px;align-items:end;margin-top:10px}
-.due-form{display:grid;grid-template-columns:.9fr 1.2fr .9fr .9fr 1.1fr auto;gap:9px;align-items:end;margin-top:10px}
+/* Compact Ledger Search Bar */
+.ledger-search-group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ledger-search-group select{width:128px;padding:5px 8px;font-size:11.5px;border-radius:8px}
+.ledger-search-group input{width:146px;padding:5px 9px;font-size:11.5px;border-radius:8px}
+.ledger-search-group button{padding:5px 8px;font-size:11px;border-radius:8px}
+
+.due-form{display:grid;grid-template-columns:.85fr 1.2fr .9fr .85fr .9fr auto;gap:9px;align-items:end;margin-top:10px}
 .mini-list{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;max-height:240px;overflow:auto}
 .mini-item{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:8px 0;border-bottom:1px solid #f1f5f9;gap:8px}
 .mini-item:last-child{border-bottom:0}
 
 .chart-wrap{position:relative;width:100%;height:250px;margin-top:8px}
-canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf9;border:1px solid var(--line)}
+canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8fafc;border:1px solid var(--line)}
 
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tab-btn{padding:6px 10px;font-size:12px;border-radius:8px;background:#eef4f2;color:#134e44}
-.tab-btn.active{background:var(--accent);color:#fff}
+.tab-btn{padding:6px 11px;font-size:12px;border-radius:9px;background:#eef2ff;color:#3730a3;box-shadow:none}
+.tab-btn.active{background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);color:#fff}
+
+.range-bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-bottom:12px}
+.range-bar > div{min-width:145px}
+.range-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.range-box{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.range-box small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.range-box b{font-size:17px;font-weight:900}
 
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .print-only-header{display:none}
@@ -315,33 +441,35 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
 
 /* Modal */
 .modal-backdrop{
-  display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);
+  display:none;position:fixed;inset:0;background:rgba(7,19,36,.65);
+  backdrop-filter:blur(4px);
   z-index:80;align-items:center;justify-content:center;padding:16px;
 }
 .modal-backdrop.open{display:flex}
 .modal-card{
-  background:var(--surface);color:var(--ink);width:100%;max-width:460px;
-  border-radius:16px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.25);border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);width:100%;max-width:480px;
+  border-radius:18px;padding:20px;box-shadow:0 24px 50px rgba(0,0,0,.3);border:1px solid #e2e8f0;
 }
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .modal-head h3{margin:0;font-size:16px;font-weight:800}
 .sr-chip-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:150px;overflow:auto}
 .sr-chip{
-  display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);
-  border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;background:#ede9fe;
+  border:1px solid #ddd6fe;color:#4c1d95;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;
 }
-.sr-chip button{padding:0 4px;background:transparent;color:var(--bad);font-size:14px;line-height:1}
+.sr-chip button{padding:0 4px;background:transparent;color:var(--bad);font-size:14px;line-height:1;box-shadow:none}
 
 /* Responsive */
 @media(max-width:1100px){
-  .metric-grid-4{grid-template-columns:repeat(2,1fr)}
+  .metric-grid-4,.range-stats{grid-template-columns:repeat(2,1fr)}
+  .quick-sale-meta{grid-template-columns:1fr 1fr}
 }
 @media(max-width:920px){
   .app-shell{grid-template-columns:1fr}
   .sidebar{
-    position:fixed;left:-250px;top:0;height:100vh;width:236px;transition:left .2s ease;
+    position:fixed;left:-256px;top:0;height:100vh;width:242px;transition:left .2s ease;
   }
-  .sidebar.open{left:0;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+  .sidebar.open{left:0;box-shadow:0 16px 38px rgba(0,0,0,.4)}
   .drawer-toggle{display:inline-grid;place-items:center}
   .kpi-3,.summary{grid-template-columns:1fr}
   .grid-2{grid-template-columns:1fr}
@@ -349,15 +477,15 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
   .due-form button{grid-column:span 2}
 }
 @media(max-width:600px){
-  .metric-grid-4{grid-template-columns:1fr 1fr;gap:9px}
-  .content-wrap{padding:14px 12px 44px}
-  .top-search{width:100%}
-  .inline-form{grid-template-columns:1fr 1fr}
-  .inline-form button{grid-column:span 2}
+  .metric-grid-4,.range-stats,.quick-sale-grid,.quick-sale-meta,.batch-add-row,.batch-submit-row{grid-template-columns:1fr 1fr;gap:9px}
+  .quick-sale-grid > :first-child,.batch-add-row > :first-child,.batch-submit-row > :first-child{grid-column:span 2}
+  .quick-sale-meta > :last-child,.batch-submit-row > :last-child{grid-column:span 2}
+  .content-wrap{padding:14px 12px 46px}
+  .ledger-search-group input{width:118px}
 }
 @media print{
   body{background:#fff}
-  .sidebar,.topbar,.dash-team-actions,.actions,#printBtn,#add,.danger,#importBtn,#export,#csv,#reset,.inline-form,.due-form,.tabs,.modal-backdrop{display:none !important}
+  .sidebar,.topbar,.stock-toolbar,.dash-team-actions,.quick-sale-card,.batch-add-row,.batch-cart-box,.batch-submit-row,.actions,#printBtn,#add,.danger,#importBtn,#export,#csv,#reset,.due-form,.tabs,.modal-backdrop{display:none !important}
   .app-shell{display:block}
   .page{display:block !important;margin-bottom:18px}
   .panel,.card,.kpi-card,.m-card,.stat,.dash-team-bar{box-shadow:none;border:1px solid #cbd5e1;break-inside:avoid}
@@ -374,7 +502,7 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
           <div class="side-mark">S</div>
           <span class="side-name">Stockly</span>
         </div>
-        <button type="button" id="closeDrawerBtn" style="background:rgba(255,255,255,.1);color:#fff;padding:5px 8px;font-size:12px">✕</button>
+        <button type="button" id="closeDrawerBtn" style="background:rgba(255,255,255,.12);color:#fff;padding:5px 8px;font-size:12px;box-shadow:none">✕</button>
       </div>
 
       <div class="side-group-label">Menu</div>
@@ -385,13 +513,6 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
         <button class="nav-btn" data-page="ledger"><span>📒</span><span>Memo Due Ledger</span></button>
         <button class="nav-btn" data-page="report"><span>🧾</span><span>Sales &amp; Backup</span></button>
       </nav>
-
-      <div class="side-promo">
-        <div class="side-promo-badge">✦</div>
-        <h4>Day Rollover</h4>
-        <p>আগের দিনের Closing পরের দিনের Opening হিসেবে যুক্ত হয়।</p>
-        <button type="button" class="side-promo-btn" id="sideAddProductBtn">+ Add New Product</button>
-      </div>
     </div>
 
     <div class="side-footer">
@@ -411,22 +532,6 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
           <p class="page-sub">Let's check your store stock, sales &amp; memos today</p>
         </div>
       </div>
-
-      <div class="topbar-right">
-        <div class="top-search">
-          <span class="top-search-ico">🔍</span>
-          <input id="search" placeholder="Search product, party, memo #, SR...">
-        </div>
-        <div class="date-chip">
-          <span>📅</span>
-          <input type="date" id="date">
-        </div>
-        <div class="limit-chip" title="Low Stock সীমা">
-          <span>Low ≤</span>
-          <input type="number" id="lowLimit" min="0" step="1" value="10">
-        </div>
-        <button type="button" class="lime-btn" id="add">+ Add Product</button>
-      </div>
     </header>
 
     <main class="content-wrap">
@@ -441,19 +546,72 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
         <div class="alert-chips" id="lowAlertChips"></div>
       </section>
 
+      <!-- Credit Limit Warning Banner -->
+      <section class="alert-box warn" id="creditAlertBox">
+        <strong>🚨 Credit Limit Warning (<span id="creditAlertCount">0</span> টি পার্টির বকেয়া নির্ধারিত লিমিট ছাড়িয়েছে):</strong>
+        <div class="alert-chips" id="creditAlertChips"></div>
+      </section>
+
       <!-- PAGE 1: DASHBOARD -->
       <div class="page active" id="page-dashboard">
         <section class="dash-team-bar" id="dashboardTeamBar">
           <div class="dash-team-meta">
-            <span class="team-pill">🏢 DB Point: <strong id="dashDbPoint">Set kora hoyni</strong></span>
-            <span class="team-pill">👔 Manager: <strong id="dashManagerName">Set kora hoyni</strong></span>
-            <span class="team-pill">🧑‍💼 SRs (<span id="dashSrCount">0</span>): <strong id="dashSrNames">—</strong></span>
+            <div class="db-hero-row">
+              <span class="db-hero-badge">DB Point</span>
+              <span class="db-hero-title" id="dashDbPoint">Set kora hoyni</span>
+            </div>
+            <div class="team-sub-row">
+              <span class="team-pill">👔 Manager: <strong id="dashManagerName">Set kora hoyni</strong></span>
+              <span class="team-pill sr-pill">🧑‍💼 SR (<span id="dashSrCount">0</span>): <strong id="dashSrNames">—</strong></span>
+            </div>
           </div>
           <div class="dash-team-actions">
             <select id="dashSrFilter" class="sr-select-dropdown" data-allow-all="true" title="SR অনুযায়ী ফিল্টার">
               <option value="">All SRs</option>
             </select>
             <button type="button" class="secondary" id="openTeamBtnDash">⚙️ DB / Manager / SR</button>
+          </div>
+        </section>
+
+        <!-- Quick Sale Multi-Product Mode -->
+        <section class="quick-sale-card">
+          <div class="quick-sale-head">
+            <h3>⚡ Quick Sale (একাধিক পণ্য সিলেক্ট করে বিক্রয়)</h3>
+            <span class="qs-total-pill" id="qsPreviewAmount">মোট বিল: ৳0.00 (0 আইটেম)</span>
+          </div>
+
+          <div class="quick-sale-grid">
+            <div>
+              <label for="qsProduct">পণ্য নির্বাচন</label>
+              <select id="qsProduct"></select>
+            </div>
+            <div>
+              <label for="qsQty">পরিমাণ (Qty)</label>
+              <input type="number" id="qsQty" min="1" step="1" placeholder="1">
+            </div>
+            <button type="button" class="green" id="qsAddItemBtn">+ লিস্টে যোগ</button>
+          </div>
+
+          <div class="qs-items-box" id="qsCartList">
+            <div style="font-size:12px;color:#e0e7ff;padding:2px 4px">এখনো কোনো পণ্য লিস্টে যোগ করা হয়নি। উপরে পণ্য ও Qty দিয়ে "+ লিস্টে যোগ" চাপুন।</div>
+          </div>
+
+          <div class="quick-sale-meta">
+            <div>
+              <label for="qsSr">SR</label>
+              <select id="qsSr" class="sr-select-dropdown" data-allow-all="false">
+                <option value="">Select SR</option>
+              </select>
+            </div>
+            <div>
+              <label for="qsParty">পার্টি (বাকি হলে লিখুন)</label>
+              <input type="text" id="qsParty" list="partySuggestions" placeholder="নগদ হলে খালি রাখুন">
+            </div>
+            <div>
+              <label for="qsMemo">মেমো #</label>
+              <input type="text" id="qsMemo" placeholder="ঐচ্ছিক">
+            </div>
+            <button type="button" class="lime-btn" id="qsSubmitBtn">✓ বিক্রয় সম্পন্ন করুন</button>
           </div>
         </section>
 
@@ -561,6 +719,21 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
       <div class="page" id="page-stock">
         <section class="panel">
           <h2>📊 দৈনিক স্টক হিসাব</h2>
+
+          <div class="stock-toolbar">
+            <div class="stock-toolbar-left">
+              <div class="date-chip">
+                <span>📅</span>
+                <input type="date" id="date">
+              </div>
+              <div class="limit-chip" title="Low Stock সীমা">
+                <span>Low ≤</span>
+                <input type="number" id="lowLimit" min="0" step="1" value="10">
+              </div>
+            </div>
+            <button type="button" class="lime-btn" id="add">+ Add Product</button>
+          </div>
+
           <div class="table-wrap">
             <table>
               <thead>
@@ -585,46 +758,74 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
         </section>
       </div>
 
-      <!-- PAGE 3: PURCHASE & DAMAGE -->
+      <!-- PAGE 3: PURCHASE & DAMAGE (Multi-Product Batch Receive & Market Damage) -->
       <div class="page" id="page-purdmg">
         <section class="grid-2">
+          <!-- Multi-item Purchase Receive -->
           <div class="panel">
-            <h2>📥 Purchase Entry (নতুন মাল ঢোকার হিসাব)</h2>
-            <div class="inline-form">
+            <h2>
+              <span>📥 Purchase Entry (একাধিক পণ্য রিসিভ)</span>
+              <span class="badge-paid" id="purCartBadge">0 পণ্য</span>
+            </h2>
+
+            <div class="batch-add-row">
               <div>
-                <label>পণ্য নির্বাচন করুন</label>
+                <label for="purProduct">পণ্য নির্বাচন করুন</label>
                 <select id="purProduct"></select>
               </div>
               <div>
-                <label>পরিমাণ (Qty)</label>
-                <input type="number" id="purQty" min="1" step="1" placeholder="0" enterkeyhint="done">
+                <label for="purQty">পরিমাণ (Qty)</label>
+                <input type="number" id="purQty" min="1" step="1" placeholder="1" enterkeyhint="done">
               </div>
-              <div>
-                <label>নোট (ঐচ্ছিক)</label>
-                <input type="text" id="purNote" placeholder="চালান/নোট" enterkeyhint="done">
-              </div>
-              <button class="green" id="purAddBtn">+ যোগ করুন</button>
+              <button type="button" class="secondary" id="purAddItemBtn">+ লিস্টে যোগ</button>
             </div>
+
+            <div class="batch-cart-box" id="purCartList">
+              <div class="hint">এখনো কোনো পণ্য লিস্টে যোগ করা হয়নি। একাধিক পণ্য যুক্ত করে একসাথে রিসিভ করুন।</div>
+            </div>
+
+            <div class="batch-submit-row">
+              <div>
+                <label for="purNote">চালান / নোট (ঐচ্ছিক)</label>
+                <input type="text" id="purNote" placeholder="যেমন: চালান #502 / নোট" enterkeyhint="done">
+              </div>
+              <button type="button" class="green" id="purAddBtn">✓ Purchase সম্পন্ন</button>
+            </div>
+
             <div id="purLog" class="mini-list"></div>
           </div>
 
+          <!-- Multi-item Market Damage -->
           <div class="panel">
-            <h2>💥 Damage Stock (নষ্ট পণ্যের হিসাব)</h2>
-            <div class="inline-form">
+            <h2>
+              <span>💥 Damage Stock (মার্কেট থেকে একসাথে ড্যামেজ)</span>
+              <span class="badge-due" id="dmgCartBadge">0 পণ্য</span>
+            </h2>
+
+            <div class="batch-add-row">
               <div>
-                <label>পণ্য নির্বাচন করুন</label>
+                <label for="dmgProduct">পণ্য নির্বাচন করুন</label>
                 <select id="dmgProduct"></select>
               </div>
               <div>
-                <label>নষ্ট পরিমাণ (Qty)</label>
-                <input type="number" id="dmgQty" min="1" step="1" placeholder="0" enterkeyhint="done">
+                <label for="dmgQty">নষ্ট পরিমাণ (Qty)</label>
+                <input type="number" id="dmgQty" min="1" step="1" placeholder="1" enterkeyhint="done">
               </div>
-              <div>
-                <label>কারণ/নোট</label>
-                <input type="text" id="dmgNote" placeholder="ফাটা/নষ্ট" enterkeyhint="done">
-              </div>
-              <button class="danger" style="padding:10px 14px" id="dmgAddBtn">- Damage যোগ</button>
+              <button type="button" class="secondary" id="dmgAddItemBtn">+ লিস্টে যোগ</button>
             </div>
+
+            <div class="batch-cart-box" id="dmgCartList">
+              <div class="hint">মার্কেট থেকে ওঠা একাধিক ড্যামেজ পণ্য লিস্টে যোগ করে একসাথে এন্ট্রি দিন।</div>
+            </div>
+
+            <div class="batch-submit-row">
+              <div>
+                <label for="dmgNote">কারণ / SR / চালান নোট (ঐচ্ছিক)</label>
+                <input type="text" id="dmgNote" placeholder="যেমন: মার্কেট রিটার্ন / ফাটা" enterkeyhint="done">
+              </div>
+              <button type="button" class="danger" style="padding:10px 14px" id="dmgAddBtn">✓ Damage সম্পন্ন</button>
+            </div>
+
             <div id="dmgLog" class="mini-list"></div>
           </div>
         </section>
@@ -652,25 +853,25 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
 
         <section class="panel">
           <h2>
-            <span>📒 নতুন বকেয়া (Due) বা জমা (Paid) এন্ট্রি</span>
-            <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-              <select id="ledgerSrFilter" class="sr-select-dropdown" data-allow-all="true" style="width:155px;padding:7px 10px;font-size:12.5px">
+            <span>📒 নতুন বকেয়া (Due) বা আংশিক জমা (Paid) এন্ট্রি</span>
+            <span class="ledger-search-group">
+              <select id="ledgerSrFilter" class="sr-select-dropdown" data-allow-all="true">
                 <option value="">All SRs</option>
               </select>
-              <input type="text" id="memoQuickFind" placeholder="মেমো নাম্বার লিখে খুঁজুন..." style="width:200px;padding:7px 11px;font-size:12.5px">
-              <button class="secondary" id="memoClearBtn" style="padding:7px 10px;font-size:12px">ক্লিয়ার</button>
+              <input type="text" id="memoQuickFind" placeholder="মেমো/পার্টি খুঁজুন...">
+              <button class="secondary" id="memoClearBtn">ক্লিয়ার</button>
             </span>
           </h2>
 
-          <div id="memoMatchBox" style="display:none;margin-top:10px;padding:12px;border-radius:12px;border:1px solid #bfdbfe;background:#eff6ff"></div>
+          <div id="memoMatchBox" style="display:none;margin-top:10px;padding:12px;border-radius:12px;border:1px solid #93c5fd;background:#eff6ff"></div>
           <div class="due-form">
             <div>
               <label>মেমো নাম্বার (Memo No)</label>
-              <input type="text" id="dueMemo" placeholder="যেমন: 1025 / M-45" enterkeyhint="next">
+              <input type="text" id="dueMemo" placeholder="যেমন: 1025" enterkeyhint="next">
             </div>
             <div>
               <label>কাস্টমার / দোকান / পার্টির নাম</label>
-              <input type="text" id="dueParty" list="partySuggestions" placeholder="যেমন: মদিনা স্টোর / করিম মিয়া" enterkeyhint="next">
+              <input type="text" id="dueParty" list="partySuggestions" placeholder="যেমন: মদিনা স্টোর" enterkeyhint="next">
               <datalist id="partySuggestions"></datalist>
             </div>
             <div>
@@ -683,7 +884,7 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
               <label>লেনদেনের ধরন</label>
               <select id="dueType">
                 <option value="due">বাকি / বকেয়া (+ Due)</option>
-                <option value="paid">জমা / পরিশোধ (- Paid)</option>
+                <option value="paid">জমা / আংশিক জমা (- Paid)</option>
               </select>
             </div>
             <div>
@@ -692,23 +893,29 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
             </div>
             <button id="dueAddBtn">+ এন্ট্রি যোগ</button>
           </div>
-          <div style="margin-top:8px">
-            <label>বিবরণ / নোট (ঐচ্ছিক)</label>
-            <input type="text" id="dueNote" placeholder="পণ্যের বিবরণ / মন্তব্য" enterkeyhint="done">
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:9px;margin-top:8px">
+            <div>
+              <label>বিবরণ / নোট (ঐচ্ছিক)</label>
+              <input type="text" id="dueNote" placeholder="পণ্যের বিবরণ / মন্তব্য" enterkeyhint="done">
+            </div>
+            <div>
+              <label>পার্টি Credit Limit (৳ ঐচ্ছিক)</label>
+              <input type="number" id="dueCreditLimit" min="0" step="100" placeholder="যেমন: 20000">
+            </div>
           </div>
         </section>
 
         <section class="grid-2">
           <div class="panel">
             <h2>
-              <span>🏪 পার্টি অনুযায়ী মোট বকেয়া সারসংক্ষেপ</span>
+              <span>🏪 পার্টি অনুযায়ী বকেয়া ও ক্রেডিট লিমিট</span>
               <div class="tabs">
                 <button class="tab-btn active" id="ledgerOnlyDueBtn">শুধু বকেয়া আছে</button>
                 <button class="tab-btn" id="ledgerAllPartyBtn">সব পার্টি</button>
               </div>
             </h2>
             <div class="table-wrap">
-              <table style="min-width:540px">
+              <table style="min-width:600px">
                 <thead>
                   <tr>
                     <th>#</th>
@@ -726,21 +933,59 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
 
           <div class="panel">
             <h2>
-              <span>🕒 মেমো ও লেনদেনের ইতিহাস</span>
+              <span>🕒 মেমো অনুযায়ী বাকি ও আংশিক জমা</span>
               <div class="tabs">
-                <button class="tab-btn active" id="txAllBtn">সব মেমো</button>
-                <button class="tab-btn" id="txDueOnlyBtn">শুধু বাকি মেমো</button>
+                <button class="tab-btn active" id="txAllBtn">সব লেনদেন</button>
+                <button class="tab-btn" id="txDueOnlyBtn">বাকি মেমো</button>
                 <button class="tab-btn" id="txDayBtn">নির্বাচিত দিন</button>
               </div>
             </h2>
             <div class="hint" id="txFilterLabel"></div>
-            <div id="dueTxList" class="mini-list" style="max-height:360px"></div>
+            <div id="dueTxList" class="mini-list" style="max-height:380px"></div>
           </div>
         </section>
       </div>
 
       <!-- PAGE 5: SALES REPORT & BACKUP -->
       <div class="page" id="page-report">
+        <section class="panel">
+          <h2>📅 Date Range রিপোর্ট (তারিখ অনুযায়ী বিক্রয়, লাভ ও বকেয়া)</h2>
+          <div class="range-bar">
+            <div>
+              <label for="rangeFrom">শুরুর তারিখ (From)</label>
+              <input type="date" id="rangeFrom">
+            </div>
+            <div>
+              <label for="rangeTo">শেষের তারিখ (To)</label>
+              <input type="date" id="rangeTo">
+            </div>
+            <button type="button" id="rangeApplyBtn">রিপোর্ট দেখুন</button>
+            <button type="button" class="green" id="rangeCsvBtn">Date Range CSV</button>
+          </div>
+          <div class="range-stats">
+            <div class="range-box"><small>মোট বিক্রয় ইউনিট</small><b id="rngQty">0</b></div>
+            <div class="range-box"><small>মোট বিক্রয় (TP)</small><b id="rngSales" style="color:var(--blue)">৳0.00</b></div>
+            <div class="range-box"><small>মোট নিট লাভ</small><b id="rngProfit" style="color:var(--ok)">৳0.00</b></div>
+            <div class="range-box"><small>নতুন বাকি / জমা</small><b id="rngDuePaid" style="font-size:14px">৳0 / ৳0</b></div>
+          </div>
+          <div class="table-wrap">
+            <table style="min-width:680px">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>পণ্যের নাম</th>
+                  <th>মোট Primary</th>
+                  <th>মোট Secondary</th>
+                  <th>মোট Damage</th>
+                  <th>মোট বিক্রয়</th>
+                  <th>মোট লাভ</th>
+                </tr>
+              </thead>
+              <tbody id="rangeRows"></tbody>
+            </table>
+          </div>
+        </section>
+
         <section class="panel">
           <h2>🧾 দৈনিক Secondary Sales ও লাভ রিপোর্ট</h2>
           <div class="hint" id="salesSummaryLine"></div>
@@ -789,7 +1034,7 @@ canvas{width:100%;height:100%;display:block;border-radius:12px;background:#f8faf
 
     <div style="margin-bottom:12px">
       <label for="dbPointInput">DB Point Name</label>
-      <input type="text" id="dbPointInput" placeholder="যেমন: Dhaka Central DB Point">
+      <input type="text" id="dbPointInput" placeholder="যেমন: S. S Enterprise">
     </div>
 
     <div style="margin-bottom:12px">
@@ -826,12 +1071,10 @@ const starter=[
   {"code":"","name":"Butterfly oil 3 lt","dp":138,"tp":142},
   {"code":"","name":"Butterfly oil 5 lt","dp":130,"tp":134},
   {"code":"","name":"Ama Atta 1 kg","dp":26,"tp":28},
-  {"code":"","name":"Ama Atta 2 kg","dp":50,"tp":2},
+  {"code":"","name":"Ama Atta 2 kg","dp":50,"tp":54},
   {"code":"","name":"Ama Suji 500g","dp":26,"tp":28},
   {"code":"","name":"Ama Suji 1 kg","dp":70,"tp":74},
   {"code":"","name":"Ama maida 1 kg","dp":135,"tp":140},
-  {"code":"","name":"Shatez Water 500 ml","dp":"","tp":""},
-  {"code":"","name":"Shatez Water 500 ml","dp":"","tp":""},
   {"code":"","name":"Shatez Water 500 ml","dp":"","tp":""}
 ];
 
@@ -863,6 +1106,9 @@ let ledgerPartyFilter='due';
 let ledgerTxFilter='all';
 let selectedPartyFilter='';
 let selectedSrFilter='';
+let qsCart=[];
+let purCart=[];
+let dmgCart=[];
 
 function load(){
   try{
@@ -872,6 +1118,7 @@ function load(){
       if(!x.purchases) x.purchases={};
       if(!x.damages) x.damages={};
       if(!Array.isArray(x.dues)) x.dues=[];
+      if(!x.creditLimits || typeof x.creditLimits!=='object') x.creditLimits={};
       if(!x.activePage) x.activePage='dashboard';
       if(!x.topMode) x.topMode='day';
       let team=normalizeTeam(x.team);
@@ -895,6 +1142,7 @@ function load(){
     purchases:{},
     damages:{},
     dues:[],
+    creditLimits:{},
     team:fallbackTeam,
     lowStockLimit:10,
     activePage:'dashboard',
@@ -907,6 +1155,7 @@ function flushSessionState(){
   state.topMode=topMode;
   state.lowStockLimit=Math.max(0,val($('lowLimit').value));
   state.team=normalizeTeam(state.team);
+  if(!state.creditLimits || typeof state.creditLimits!=='object') state.creditLimits={};
 }
 
 function save(){
@@ -914,7 +1163,6 @@ function save(){
     flushSessionState();
     localStorage.setItem(KEY,JSON.stringify(state));
     localStorage.setItem(TEAM_KEY,JSON.stringify(state.team));
-    const pill=$('savePill'); if(pill) pill.textContent='';
     const badge=$('autosaveStatus'); if(badge) badge.textContent='';
   }catch(e){}
 }
@@ -923,6 +1171,8 @@ const $=id=>document.getElementById(id);
 $('date').value=today;
 $('today').textContent=today;
 $('lowLimit').value=state.lowStockLimit ?? 10;
+if($('rangeFrom')) $('rangeFrom').value=today.slice(0,8)+'01';
+if($('rangeTo')) $('rangeTo').value=today;
 
 function val(n){return Number(n)||0}
 function money(n){return '৳'+val(n).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -930,10 +1180,15 @@ function calc(x){return val(x.opening)+val(x.primary)-val(x.secondary)-val(x.dam
 function unitProfit(p){return val(p.tp)-val(p.dp)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function currentDate(){return $('date').value||today}
+function getLedgerQuery(){return ($('memoQuickFind')?.value || '').trim()}
 
 function getTeam(){
   state.team=normalizeTeam(state.team);
   return state.team;
+}
+
+function formatSerialList(list){
+  return list.map((item,idx)=>`${idx+1}. ${item}`).join(', ');
 }
 
 function renderTeamUI(){
@@ -941,18 +1196,18 @@ function renderTeamUI(){
   if($('dashDbPoint')) $('dashDbPoint').textContent=team.dbPoint || 'Set kora hoyni';
   if($('dashManagerName')) $('dashManagerName').textContent=team.manager || 'Set kora hoyni';
   if($('dashSrCount')) $('dashSrCount').textContent=team.srs.length;
-  if($('dashSrNames')) $('dashSrNames').textContent=team.srs.length ? team.srs.join(', ') : '—';
+  if($('dashSrNames')) $('dashSrNames').textContent=team.srs.length ? formatSerialList(team.srs) : '—';
 
   document.querySelectorAll('.sr-select-dropdown').forEach(sel=>{
     const allowAll=sel.dataset.allowAll==='true';
-    const currentVal=sel.id==='dashSrFilter' || sel.id==='ledgerSrFilter' ? selectedSrFilter : sel.value;
+    const currentVal=(sel.id==='dashSrFilter' || sel.id==='ledgerSrFilter') ? selectedSrFilter : sel.value;
     sel.innerHTML=allowAll
       ? '<option value="">All SRs</option>'
       : '<option value="">Select SR</option>';
-    team.srs.forEach(sr=>{
+    team.srs.forEach((sr,idx)=>{
       const opt=document.createElement('option');
       opt.value=sr;
-      opt.textContent=sr;
+      opt.textContent=`${idx+1}. ${sr}`;
       sel.appendChild(opt);
     });
     if(currentVal && [...sel.options].some(o=>o.value===currentVal)){
@@ -968,7 +1223,7 @@ function renderModalSrChips(srs){
   const wrap=$('srListContainer');
   if(!wrap) return;
   wrap.innerHTML=srs.length
-    ? srs.map((sr,idx)=>`<span class="sr-chip">${esc(sr)}<button type="button" data-rmsr="${idx}" title="Remove">×</button></span>`).join('')
+    ? srs.map((sr,idx)=>`<span class="sr-chip">${idx+1}. ${esc(sr)}<button type="button" data-rmsr="${idx}" title="Remove">×</button></span>`).join('')
     : '<span class="hint">এখনো কোনো SR যোগ করা হয়নি।</span>';
 }
 
@@ -999,6 +1254,8 @@ function switchPage(page, shouldSave=true){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
   if(page==='dashboard'){
     drawChart(ensureDay(currentDate()),Math.max(0,val($('lowLimit').value)));
+  }else if(page==='report'){
+    renderDateRangeReport();
   }
   if(shouldSave) save();
 }
@@ -1058,13 +1315,80 @@ function syncForwardFrom(fromDate){
 }
 
 function populateProductSelects(){
-  const opts=state.products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
-  const purVal=$('purProduct').value;
-  const dmgVal=$('dmgProduct').value;
-  $('purProduct').innerHTML=opts||'<option value="">কোনো পণ্য নেই</option>';
-  $('dmgProduct').innerHTML=opts||'<option value="">কোনো পণ্য নেই</option>';
-  if(purVal && state.products.some(p=>p.id===purVal)) $('purProduct').value=purVal;
-  if(dmgVal && state.products.some(p=>p.id===dmgVal)) $('dmgProduct').value=dmgVal;
+  const opts=state.products.map(p=>`<option value="${p.id}">${esc(p.name)} (TP: ${val(p.tp)})</option>`).join('');
+  ['purProduct','dmgProduct','qsProduct'].forEach(selId=>{
+    const el=$(selId);
+    if(!el) return;
+    const prev=el.value;
+    el.innerHTML=opts||'<option value="">কোনো পণ্য নেই</option>';
+    if(prev && state.products.some(p=>p.id===prev)) el.value=prev;
+  });
+  renderQsCart();
+  renderBatchCarts();
+}
+
+function renderQsCart(){
+  const box=$('qsCartList');
+  if(!box) return;
+  let totalAmt=0;
+  let totalUnits=0;
+
+  if(!qsCart.length){
+    box.innerHTML='<div style="font-size:12px;color:#e0e7ff;padding:2px 4px">এখনো কোনো পণ্য লিস্টে যোগ করা হয়নি। উপরে পণ্য ও Qty দিয়ে "+ লিস্টে যোগ" চাপুন।</div>';
+    if($('qsPreviewAmount')) $('qsPreviewAmount').textContent='মোট বিল: ৳0.00 (0 আইটেম)';
+    return;
+  }
+
+  box.innerHTML=qsCart.map((it,idx)=>{
+    const lineAmt=it.qty*it.tp;
+    totalAmt+=lineAmt;
+    totalUnits+=it.qty;
+    return `<div class="qs-item-row">
+      <span><strong>${idx+1}. ${esc(it.name)}</strong> <small style="color:#475569">(${it.qty} × ${money(it.tp)})</small></span>
+      <span style="display:flex;align-items:center;gap:8px">
+        <strong style="color:#1d4ed8">${money(lineAmt)}</strong>
+        <button type="button" class="danger" style="padding:2px 7px;font-size:11px" data-rmqscart="${idx}">×</button>
+      </span>
+    </div>`;
+  }).join('');
+
+  if($('qsPreviewAmount')) $('qsPreviewAmount').textContent=`মোট বিল: ${money(totalAmt)} (${qsCart.length} পণ্য, ${totalUnits} ইউনিট)`;
+}
+
+function renderBatchCarts(){
+  const purBox=$('purCartList');
+  const purBadge=$('purCartBadge');
+  if(purBox){
+    const purUnits=purCart.reduce((s,i)=>s+i.qty,0);
+    if(purBadge) purBadge.textContent=`${purCart.length} পণ্য (${purUnits} Qty)`;
+    purBox.innerHTML=purCart.length
+      ? purCart.map((it,idx)=>`
+        <div class="batch-item-row">
+          <span><strong>${idx+1}. ${esc(it.name)}</strong></span>
+          <span style="display:flex;align-items:center;gap:8px">
+            <strong style="color:var(--ok)">+${it.qty}</strong>
+            <button type="button" class="danger" style="padding:2px 7px;font-size:11px" data-rmpurcart="${idx}">×</button>
+          </span>
+        </div>`).join('')
+      : '<div class="hint">এখনো কোনো পণ্য লিস্টে যোগ করা হয়নি। একাধিক পণ্য যুক্ত করে একসাথে রিসিভ করুন।</div>';
+  }
+
+  const dmgBox=$('dmgCartList');
+  const dmgBadge=$('dmgCartBadge');
+  if(dmgBox){
+    const dmgUnits=dmgCart.reduce((s,i)=>s+i.qty,0);
+    if(dmgBadge) dmgBadge.textContent=`${dmgCart.length} পণ্য (${dmgUnits} Qty)`;
+    dmgBox.innerHTML=dmgCart.length
+      ? dmgCart.map((it,idx)=>`
+        <div class="batch-item-row">
+          <span><strong>${idx+1}. ${esc(it.name)}</strong></span>
+          <span style="display:flex;align-items:center;gap:8px">
+            <strong style="color:var(--bad)">-${it.qty}</strong>
+            <button type="button" class="danger" style="padding:2px 7px;font-size:11px" data-rmdmgcart="${idx}">×</button>
+          </span>
+        </div>`).join('')
+      : '<div class="hint">মার্কেট থেকে ওঠা একাধিক ড্যামেজ পণ্য লিস্টে যোগ করে একসাথে এন্ট্রি দিন।</div>';
+  }
 }
 
 function renderLogs(d){
@@ -1115,17 +1439,76 @@ function matchesSearchEntry(entry, q){
   return memo.includes(nq) || party.includes(q.toLowerCase()) || sr.includes(q.toLowerCase()) || note.includes(q.toLowerCase()) || date.includes(q.toLowerCase());
 }
 
+function buildMemoBalances(entries){
+  const paidByMemo={};
+  entries.forEach(e=>{
+    if(e.type==='paid' && e.memo){
+      const key=`${e.party.trim().toLowerCase()}::${normMemo(e.memo)}`;
+      paidByMemo[key]=(paidByMemo[key]||0)+val(e.amount);
+    }
+  });
+  const remainingPaid={...paidByMemo};
+  return entries.map(e=>{
+    if(e.type==='paid'){
+      return {...e,paidApplied:0,remainingDue:0,memoStatus:'paid'};
+    }
+    const totalAmt=val(e.amount);
+    if(!e.memo){
+      return {...e,paidApplied:0,remainingDue:totalAmt,memoStatus:'due'};
+    }
+    const key=`${e.party.trim().toLowerCase()}::${normMemo(e.memo)}`;
+    const avail=remainingPaid[key]||0;
+    const applied=Math.min(totalAmt,avail);
+    remainingPaid[key]=Math.max(0,avail-applied);
+    const rem=Math.max(0,totalAmt-applied);
+    let status='due';
+    if(rem<=0.009) status='paid';
+    else if(applied>0.009) status='partial';
+    return {...e,paidApplied:applied,remainingDue:rem,memoStatus:status};
+  });
+}
+
 function renderDueLedger(){
   if(!Array.isArray(state.dues)) state.dues=[];
-  const qRaw=$('search').value.trim();
+  if(!state.creditLimits || typeof state.creditLimits!=='object') state.creditLimits={};
+  const qRaw=getLedgerQuery();
   const q=qRaw.toLowerCase();
-  if($('memoQuickFind') && $('memoQuickFind').value !== qRaw){
-    $('memoQuickFind').value = qRaw;
-  }
 
+  const enrichedAll=buildMemoBalances(state.dues);
   const partyMap={};
   const matchedPartyKeys=new Set();
-  const scopedEntries=state.dues.filter(entry=>{
+
+  const globalPartyMap={};
+  state.dues.forEach(entry=>{
+    const key=entry.party.trim().toLowerCase();
+    if(!globalPartyMap[key]) globalPartyMap[key]={name:entry.party.trim(),due:0,paid:0};
+    if(entry.type==='paid') globalPartyMap[key].paid+=val(entry.amount);
+    else globalPartyMap[key].due+=val(entry.amount);
+  });
+
+  const overLimitParties=[];
+  Object.entries(globalPartyMap).forEach(([key,p])=>{
+    const bal=p.due-p.paid;
+    const limit=val(state.creditLimits[key]);
+    if(limit>0 && bal>limit){
+      overLimitParties.push({name:p.name,balance:bal,limit});
+    }
+  });
+
+  const creditBox=$('creditAlertBox');
+  if(creditBox){
+    if(overLimitParties.length){
+      creditBox.classList.add('show');
+      $('creditAlertCount').textContent=overLimitParties.length;
+      $('creditAlertChips').innerHTML=overLimitParties
+        .map(p=>`<span class="chip warn">${esc(p.name)}: ${money(p.balance)} / লিমিট ${money(p.limit)}</span>`)
+        .join('');
+    }else{
+      creditBox.classList.remove('show');
+    }
+  }
+
+  const scopedEntries=enrichedAll.filter(entry=>{
     if(selectedSrFilter && String(entry.sr||'').toLowerCase()!==selectedSrFilter.toLowerCase()){
       return false;
     }
@@ -1139,7 +1522,7 @@ function renderDueLedger(){
     }
     if(entry.sr) partyMap[key].srs.add(entry.sr);
     if(entry.memo && entry.type!=='paid'){
-      partyMap[key].memos.push(entry.memo);
+      partyMap[key].memos.push({memo:entry.memo,rem:entry.remainingDue,status:entry.memoStatus});
     }
     if(entry.type==='paid') partyMap[key].paid+=val(entry.amount);
     else partyMap[key].due+=val(entry.amount);
@@ -1149,10 +1532,17 @@ function renderDueLedger(){
     }
   });
 
-  const allParties=Object.values(partyMap).map(p=>({
-    ...p,
-    balance:p.due-p.paid
-  })).sort((a,b)=>b.balance-a.balance || a.name.localeCompare(b.name));
+  const allParties=Object.values(partyMap).map(p=>{
+    const key=p.name.toLowerCase();
+    const limit=val(state.creditLimits[key]);
+    const balance=p.due-p.paid;
+    return {
+      ...p,
+      balance,
+      limit,
+      overLimit:limit>0 && balance>limit
+    };
+  }).sort((a,b)=>b.balance-a.balance || a.name.localeCompare(b.name));
 
   $('partySuggestions').innerHTML=allParties
     .map(p=>`<option value="${esc(p.name)}">`)
@@ -1191,8 +1581,9 @@ function renderDueLedger(){
         <td>
           <strong>${esc(p.name)}</strong>
           ${p.balance<=0.009?'<span class="badge-paid" style="margin-left:6px">পরিশোধিত</span>':''}
+          ${p.overLimit?`<span class="badge-due" style="margin-left:6px">Limit Over (${money(p.limit)})</span>`:(p.limit>0?`<span class="badge-memo" style="margin-left:6px">Limit: ${money(p.limit)}</span>`:'')}
           ${p.srs.size?`<div style="margin-top:3px;display:flex;gap:4px;flex-wrap:wrap">${[...p.srs].map(s=>`<span class="badge-sr">${esc(s)}</span>`).join('')}</div>`:''}
-          ${p.memos.length?`<div style="margin-top:3px;display:flex;gap:4px;flex-wrap:wrap">${p.memos.slice(-4).map(m=>`<span class="badge-memo">#${esc(m)}</span>`).join('')}</div>`:''}
+          ${p.memos.length?`<div style="margin-top:3px;display:flex;gap:4px;flex-wrap:wrap">${p.memos.slice(-4).map(m=>`<span class="badge-memo">#${esc(m.memo)} (${m.rem<=0.009?'Paid':'বাকি '+money(m.rem)})</span>`).join('')}</div>`:''}
         </td>
         <td class="num-muted">${money(p.due)}</td>
         <td class="num">${money(p.paid)}</td>
@@ -1200,6 +1591,7 @@ function renderDueLedger(){
         <td>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             <button class="green" style="padding:5px 8px;font-size:11px" data-quickpay="${esc(p.name)}">জমা নিন</button>
+            <button class="secondary" style="padding:5px 8px;font-size:11px" data-setlimit="${esc(p.name)}">লিমিট</button>
             <button class="secondary" style="padding:5px 8px;font-size:11px" data-filterparty="${esc(p.name)}">ইতিহাস</button>
           </div>
         </td>
@@ -1207,13 +1599,10 @@ function renderDueLedger(){
     : '<tr><td colspan="6" class="empty">কোনো বকেয়া পার্টি পাওয়া যায়নি</td></tr>';
 
   const d=currentDate();
-  const txList=state.dues.slice().reverse().filter(entry=>{
-    if(selectedSrFilter && String(entry.sr||'').toLowerCase()!==selectedSrFilter.toLowerCase()){
-      return false;
-    }
+  const txList=scopedEntries.slice().reverse().filter(entry=>{
     if(!q){
       if(ledgerTxFilter==='day' && entry.date!==d) return false;
-      if(ledgerTxFilter==='dueonly' && entry.type==='paid') return false;
+      if(ledgerTxFilter==='dueonly' && (entry.type==='paid' || entry.remainingDue<=0.009)) return false;
     }
     if(selectedPartyFilter && entry.party.trim().toLowerCase()!==selectedPartyFilter.toLowerCase()) return false;
     if(q && !matchesSearchEntry(entry, q)) return false;
@@ -1229,7 +1618,7 @@ function renderDueLedger(){
       if(memoHits.length){
         memoBox.style.display='block';
         memoBox.innerHTML=`
-          <div style="font-weight:800;color:#1e3a8a;margin-bottom:8px">🔎 মেমো সার্চ ফলাফল ("${esc(qRaw)}" — ${memoHits.length} টি মেমো পাওয়া গেছে):</div>
+          <div style="font-weight:800;color:#1e3a8a;margin-bottom:8px">🔎 সার্চ ফলাফল ("${esc(qRaw)}" — ${memoHits.length} টি এন্ট্রি):</div>
           <div style="display:flex;flex-direction:column;gap:7px">
             ${memoHits.map(m=>{
               const pInfo=partyMap[m.party.trim().toLowerCase()]||{due:0,paid:0};
@@ -1239,19 +1628,25 @@ function renderDueLedger(){
                   <span class="badge-memo">মেমো #${esc(m.memo||'—')}</span>
                   <strong style="margin-left:6px">${esc(m.party)}</strong>
                   ${m.sr?`<span class="badge-sr" style="margin-left:6px">SR: ${esc(m.sr)}</span>`:''}
-                  <span class="${m.type==='paid'?'badge-paid':'badge-due'}" style="margin-left:6px">${m.type==='paid'?'জমা':'বাকি'}</span>
-                  <div style="font-size:11.5px;color:var(--muted);margin-top:3px">তারিখ: <strong>${esc(m.date)}</strong> • পার্টির মোট অবশিষ্ট বকেয়া: <strong style="color:${pBal>0.009?'#dc2626':'#16a34a'}">${money(pBal)}</strong>${m.note?' • '+esc(m.note):''}</div>
+                  ${m.type==='paid'
+                    ? '<span class="badge-paid" style="margin-left:6px">জমা এন্ট্রি</span>'
+                    : (m.memoStatus==='paid'
+                      ? '<span class="badge-paid" style="margin-left:6px">পরিশোধিত</span>'
+                      : (m.memoStatus==='partial'
+                        ? `<span class="badge-partial" style="margin-left:6px">আংশিক জমা • বাকি ${money(m.remainingDue)}</span>`
+                        : '<span class="badge-due" style="margin-left:6px">সম্পূর্ণ বাকি</span>'))}
+                  <div style="font-size:11.5px;color:var(--muted);margin-top:3px">তারিখ: <strong>${esc(m.date)}</strong> • পার্টির মোট বকেয়া: <strong style="color:${pBal>0.009?'#dc2626':'#16a34a'}">${money(pBal)}</strong>${m.note?' • '+esc(m.note):''}</div>
                 </div>
                 <div style="display:flex;align-items:center;gap:7px">
                   <strong class="${m.type==='paid'?'num':'num-red'}" style="font-size:14px">${m.type==='paid'?'-':'+'}${money(m.amount)}</strong>
-                  ${m.type!=='paid'?`<button class="green" style="padding:5px 9px;font-size:11.5px" data-paymemo="${esc(m.party)}" data-memono="${esc(m.memo||'')}" data-sr="${esc(m.sr||'')}">জমা নিন</button>`:''}
+                  ${(m.type!=='paid' && m.remainingDue>0.009)?`<button class="green" style="padding:5px 9px;font-size:11.5px" data-paymemo="${esc(m.party)}" data-memono="${esc(m.memo||'')}" data-sr="${esc(m.sr||'')}" data-rem="${m.remainingDue}">আংশিক/পূর্ণ জমা</button>`:''}
                 </div>
               </div>`;
             }).join('')}
           </div>`;
       }else{
         memoBox.style.display='block';
-        memoBox.innerHTML=`<div style="font-weight:700;color:#b91c1c">⚠️ "${esc(qRaw)}" মেমো নাম্বারে কোনো মেমো পাওয়া যায়নি।</div>`;
+        memoBox.innerHTML=`<div style="font-weight:700;color:#b91c1c">⚠️ "${esc(qRaw)}" লিখে কোনো মেমো/পার্টি পাওয়া যায়নি।</div>`;
       }
     }else{
       memoBox.style.display='none';
@@ -1273,12 +1668,18 @@ function renderDueLedger(){
           ${entry.memo?`<span class="badge-memo" style="margin-right:6px">মেমো #${esc(entry.memo)}</span>`:''}
           <strong>${esc(entry.party)}</strong>
           ${entry.sr?`<span class="badge-sr" style="margin-left:6px">SR: ${esc(entry.sr)}</span>`:''}
-          <span class="${entry.type==='paid'?'badge-paid':'badge-due'}" style="margin-left:6px">${entry.type==='paid'?'জমা':'বাকি'}</span>
+          ${entry.type==='paid'
+            ? '<span class="badge-paid" style="margin-left:6px">জমা</span>'
+            : (entry.memoStatus==='paid'
+              ? '<span class="badge-paid" style="margin-left:6px">পরিশোধিত</span>'
+              : (entry.memoStatus==='partial'
+                ? `<span class="badge-partial" style="margin-left:6px">জমা: ${money(entry.paidApplied)} • বাকি: ${money(entry.remainingDue)}</span>`
+                : '<span class="badge-due" style="margin-left:6px">বাকি</span>'))}
           <div style="font-size:11px;color:var(--muted);margin-top:3px">${esc(entry.date)}${entry.note?' • '+esc(entry.note):''}</div>
         </div>
         <div style="display:flex;align-items:center;gap:6px">
           <strong class="${entry.type==='paid'?'num':'num-red'}">${entry.type==='paid'?'-':'+'}${money(entry.amount)}</strong>
-          ${entry.type!=='paid'?`<button class="green" style="padding:4px 7px;font-size:11px" data-paymemo="${esc(entry.party)}" data-memono="${esc(entry.memo||'')}" data-sr="${esc(entry.sr||'')}">জমা</button>`:''}
+          ${(entry.type!=='paid' && entry.remainingDue>0.009)?`<button class="green" style="padding:4px 7px;font-size:11px" data-paymemo="${esc(entry.party)}" data-memono="${esc(entry.memo||'')}" data-sr="${esc(entry.sr||'')}" data-rem="${entry.remainingDue}">জমা</button>`:''}
           <button class="danger" style="padding:3px 7px;font-size:11px" data-deldue="${entry.id}">×</button>
         </div>
       </div>`).join('')
@@ -1370,6 +1771,72 @@ function renderSalesReport(dayData){
   $('todayProfitAmt').textContent=money(totalProfit);
 }
 
+function computeDateRangeData(fromD, toD){
+  const start=fromD<=toD?fromD:toD;
+  const end=fromD<=toD?toD:fromD;
+  const agg={};
+  state.products.forEach(p=>{
+    agg[p.id]={id:p.id,name:p.name,primary:0,secondary:0,damage:0,sales:0,profit:0};
+  });
+
+  Object.entries(state.days||{}).forEach(([dKey,dObj])=>{
+    if(dKey<start || dKey>end) return;
+    state.products.forEach(p=>{
+      const row=dObj[p.id];
+      if(!row) return;
+      const pri=val(row.primary);
+      const sec=val(row.secondary);
+      const dmg=val(row.damage);
+      agg[p.id].primary+=pri;
+      agg[p.id].secondary+=sec;
+      agg[p.id].damage+=dmg;
+      agg[p.id].sales+=sec*val(p.tp);
+      agg[p.id].profit+=sec*unitProfit(p);
+    });
+  });
+
+  let dueSum=0,paidSum=0;
+  (state.dues||[]).forEach(item=>{
+    if(item.date<start || item.date>end) return;
+    if(item.type==='paid') paidSum+=val(item.amount);
+    else dueSum+=val(item.amount);
+  });
+
+  return {start,end,rows:Object.values(agg),dueSum,paidSum};
+}
+
+function renderDateRangeReport(){
+  if(!$('rangeFrom') || !$('rangeTo')) return;
+  const fromD=$('rangeFrom').value || currentDate();
+  const toD=$('rangeTo').value || currentDate();
+  const res=computeDateRangeData(fromD,toD);
+
+  let totQty=0,totSales=0,totProfit=0,idx=0,html='';
+  res.rows.forEach(r=>{
+    totQty+=r.secondary;
+    totSales+=r.sales;
+    totProfit+=r.profit;
+    if(r.primary>0 || r.secondary>0 || r.damage>0){
+      idx++;
+      html+=`<tr>
+        <td>${idx}</td>
+        <td><strong>${esc(r.name)}</strong></td>
+        <td class="num-muted">${r.primary}</td>
+        <td class="num">${r.secondary}</td>
+        <td class="num-red">${r.damage}</td>
+        <td class="num-blue">${money(r.sales)}</td>
+        <td class="num">${money(r.profit)}</td>
+      </tr>`;
+    }
+  });
+
+  $('rangeRows').innerHTML=html || '<tr><td colspan="7" class="empty">নির্বাচিত তারিখের সীমায় কোনো লেনদেন পাওয়া যায়নি</td></tr>';
+  $('rngQty').textContent=totQty;
+  $('rngSales').textContent=money(totSales);
+  $('rngProfit').textContent=money(totProfit);
+  $('rngDuePaid').textContent=`${money(res.dueSum)} / ${money(res.paidSum)}`;
+}
+
 function drawChart(dayData, limit){
   const canvas=$('stockChart');
   if(!canvas) return;
@@ -1423,13 +1890,13 @@ function drawChart(dayData, limit){
     const y=padTop+plotH-bh;
     const isLow=it.closing<=limit;
 
-    ctx.fillStyle=isLow?'#ef4444':'#315efb';
+    ctx.fillStyle=isLow?'#e11d48':'#4f46e5';
     ctx.beginPath();
-    ctx.roundRect(x,y,barW,bh,[5,5,0,0]);
+    ctx.roundRect(x,y,barW,bh,[6,6,0,0]);
     ctx.fill();
 
     if(it.closing>0){
-      ctx.fillStyle='#1e293b';
+      ctx.fillStyle='#0f172a';
       ctx.font='bold 10px sans-serif';
       ctx.textAlign='center';
       ctx.fillText(String(it.closing),x+barW/2,y-4);
@@ -1483,11 +1950,10 @@ function render(preserveFocus=true){
   const limit=Math.max(0,val($('lowLimit').value));
   state.lowStockLimit=limit;
 
-  const q=$('search').value.trim().toLowerCase();
   const body=$('rows');
   body.innerHTML='';
 
-  let totalClosing=0,totalDPVal=0,totalTPVal=0,totalDmgQty=0,totalDmgDP=0,shown=0;
+  let totalClosing=0,totalDPVal=0,totalTPVal=0,totalDmgQty=0,totalDmgDP=0;
 
   state.products.forEach(p=>{
     const x=dayData[p.id];
@@ -1509,9 +1975,6 @@ function render(preserveFocus=true){
     totalTPVal+=closing*tp;
     totalDmgQty+=dmg;
     totalDmgDP+=dmg*dp;
-
-    if(!p.name.toLowerCase().includes(q)) return;
-    shown++;
 
     const tr=document.createElement('tr');
     tr.dataset.pid=p.id;
@@ -1536,7 +1999,7 @@ function render(preserveFocus=true){
     body.appendChild(tr);
   });
 
-  if(!shown){
+  if(!state.products.length){
     body.innerHTML='<tr><td colspan="12" class="empty">কোনো পণ্য পাওয়া যায়নি</td></tr>';
   }
 
@@ -1556,12 +2019,13 @@ function render(preserveFocus=true){
   renderLogs(d);
   renderDueLedger();
   if(activePage==='dashboard') drawChart(dayData,limit);
+  if(activePage==='report') renderDateRangeReport();
 
   const team=getTeam();
   const teamMeta=[
     team.dbPoint ? `DB Point: ${team.dbPoint}` : '',
     team.manager ? `Manager: ${team.manager}` : '',
-    team.srs.length ? `SRs: ${team.srs.join(', ')}` : ''
+    team.srs.length ? `SRs: ${formatSerialList(team.srs)}` : ''
   ].filter(Boolean).join(' | ');
 
   $('printMeta').textContent=`${teamMeta ? teamMeta+' | ' : ''}তারিখ: ${d} | মোট পণ্য: ${state.products.length} | Closing: ${totalClosing} | Closing দাম (DP): ${money(totalDPVal)} | মোট বিক্রয়: ${$('todaySalesAmt').textContent} | লাভ: ${$('todayProfitAmt').textContent} | নিট বকেয়া: ${$('dashTotalDue').textContent}`;
@@ -1629,6 +2093,107 @@ function quickUpdateRow(pid){
   save();
 }
 
+// Quick Sale Multi-Product Cart Logic
+if($('qsAddItemBtn')){
+  $('qsAddItemBtn').onclick=()=>{
+    const pid=$('qsProduct').value;
+    const qty=Math.floor(val($('qsQty').value));
+    const prod=state.products.find(p=>p.id===pid);
+    if(!prod || qty<=0){
+      alert('সঠিক পণ্য ও পরিমাণ লিখুন');
+      return;
+    }
+    const existing=qsCart.find(item=>item.pid===pid);
+    if(existing){
+      existing.qty+=qty;
+      existing.tp=val(prod.tp);
+      existing.name=prod.name;
+    }else{
+      qsCart.push({pid:prod.id,name:prod.name,qty,tp:val(prod.tp)});
+    }
+    $('qsQty').value='';
+    $('qsQty').focus();
+    renderQsCart();
+  };
+}
+
+if($('qsQty')){
+  $('qsQty').addEventListener('keydown',e=>{
+    if(e.key==='Enter'){
+      e.preventDefault();
+      $('qsAddItemBtn').click();
+    }
+  });
+}
+
+if($('qsCartList')){
+  $('qsCartList').addEventListener('click',e=>{
+    const idx=e.target.dataset.rmqscart;
+    if(idx===undefined) return;
+    qsCart.splice(Number(idx),1);
+    renderQsCart();
+  });
+}
+
+if($('qsSubmitBtn')){
+  $('qsSubmitBtn').onclick=()=>{
+    if(!qsCart.length){
+      const pid=$('qsProduct').value;
+      const qty=Math.floor(val($('qsQty').value));
+      const prod=state.products.find(p=>p.id===pid);
+      if(prod && qty>0){
+        qsCart.push({pid:prod.id,name:prod.name,qty,tp:val(prod.tp)});
+      }
+    }
+    if(!qsCart.length){
+      alert('কমপক্ষে একটি পণ্য লিস্টে যোগ করুন');
+      return;
+    }
+
+    const sr=($('qsSr').value||'').trim();
+    const party=($('qsParty').value||'').trim();
+    const memo=($('qsMemo').value||'').trim();
+    const d=currentDate();
+    const dayData=ensureDay(d);
+
+    let billAmt=0;
+    const summaryParts=[];
+    qsCart.forEach(item=>{
+      if(!dayData[item.pid]) return;
+      const prod=state.products.find(p=>p.id===item.pid);
+      const tp=prod?val(prod.tp):val(item.tp);
+      dayData[item.pid].secondary=val(dayData[item.pid].secondary)+item.qty;
+      dayData[item.pid].closing=calc(dayData[item.pid]);
+      billAmt+=item.qty*tp;
+      summaryParts.push(`${item.name} × ${item.qty}`);
+    });
+
+    syncForwardFrom(d);
+
+    if(party && billAmt>0){
+      if(!Array.isArray(state.dues)) state.dues=[];
+      state.dues.push({
+        id:'due_'+Date.now()+'_'+Math.floor(Math.random()*1000),
+        date:d,
+        memo,
+        party,
+        sr,
+        type:'due',
+        amount:billAmt,
+        note:`Quick Sale: ${summaryParts.join(', ')}`
+      });
+    }
+
+    qsCart=[];
+    $('qsQty').value='';
+    $('qsParty').value='';
+    $('qsMemo').value='';
+    renderQsCart();
+    save();
+    render(false);
+  };
+}
+
 $('rows').addEventListener('input',e=>{
   const t=e.target;
   const pid=t.dataset.day || t.dataset.prod;
@@ -1682,40 +2247,154 @@ $('rows').addEventListener('click',e=>{
   }
 });
 
+// Multi-product Purchase Cart & Submit
+if($('purAddItemBtn')){
+  $('purAddItemBtn').onclick=()=>{
+    const pid=$('purProduct').value;
+    const qty=Math.floor(val($('purQty').value));
+    const prod=state.products.find(p=>p.id===pid);
+    if(!prod || qty<=0){
+      alert('সঠিক পণ্য ও পরিমাণ লিখুন');
+      return;
+    }
+    const existing=purCart.find(i=>i.pid===pid);
+    if(existing){
+      existing.qty+=qty;
+      existing.name=prod.name;
+    }else{
+      purCart.push({pid:prod.id,name:prod.name,qty});
+    }
+    $('purQty').value='';
+    $('purQty').focus();
+    renderBatchCarts();
+  };
+}
+
+if($('purQty')){
+  $('purQty').addEventListener('keydown',e=>{
+    if(e.key==='Enter'){
+      e.preventDefault();
+      $('purAddItemBtn').click();
+    }
+  });
+}
+
+if($('purCartList')){
+  $('purCartList').addEventListener('click',e=>{
+    const idx=e.target.dataset.rmpurcart;
+    if(idx===undefined) return;
+    purCart.splice(Number(idx),1);
+    renderBatchCarts();
+  });
+}
+
 $('purAddBtn').onclick=()=>{
-  const pid=$('purProduct').value;
-  const qty=Math.floor(val($('purQty').value));
+  if(!purCart.length){
+    const pid=$('purProduct').value;
+    const qty=Math.floor(val($('purQty').value));
+    const prod=state.products.find(p=>p.id===pid);
+    if(prod && qty>0){
+      purCart.push({pid:prod.id,name:prod.name,qty});
+    }
+  }
+  if(!purCart.length){
+    alert('কমপক্ষে একটি পণ্য লিস্টে যোগ করুন');
+    return;
+  }
+
   const note=$('purNote').value.trim();
-  const prod=state.products.find(p=>p.id===pid);
-  if(!prod || qty<=0){alert('সঠিক পণ্য ও পরিমাণ লিখুন');return}
   const d=currentDate();
   const dayData=ensureDay(d);
-  dayData[pid].primary=val(dayData[pid].primary)+qty;
-  dayData[pid].closing=calc(dayData[pid]);
-  syncForwardFrom(d);
   if(!state.purchases[d]) state.purchases[d]=[];
-  state.purchases[d].push({pid,name:prod.name,qty,note});
+
+  purCart.forEach(item=>{
+    if(!dayData[item.pid]) return;
+    dayData[item.pid].primary=val(dayData[item.pid].primary)+item.qty;
+    dayData[item.pid].closing=calc(dayData[item.pid]);
+    state.purchases[d].push({pid:item.pid,name:item.name,qty:item.qty,note});
+  });
+
+  syncForwardFrom(d);
+  purCart=[];
   $('purQty').value='';
   $('purNote').value='';
+  renderBatchCarts();
   save();
   render(false);
 };
 
+// Multi-product Market Damage Cart & Submit
+if($('dmgAddItemBtn')){
+  $('dmgAddItemBtn').onclick=()=>{
+    const pid=$('dmgProduct').value;
+    const qty=Math.floor(val($('dmgQty').value));
+    const prod=state.products.find(p=>p.id===pid);
+    if(!prod || qty<=0){
+      alert('সঠিক পণ্য ও নষ্ট পরিমাণ লিখুন');
+      return;
+    }
+    const existing=dmgCart.find(i=>i.pid===pid);
+    if(existing){
+      existing.qty+=qty;
+      existing.name=prod.name;
+    }else{
+      dmgCart.push({pid:prod.id,name:prod.name,qty});
+    }
+    $('dmgQty').value='';
+    $('dmgQty').focus();
+    renderBatchCarts();
+  };
+}
+
+if($('dmgQty')){
+  $('dmgQty').addEventListener('keydown',e=>{
+    if(e.key==='Enter'){
+      e.preventDefault();
+      $('dmgAddItemBtn').click();
+    }
+  });
+}
+
+if($('dmgCartList')){
+  $('dmgCartList').addEventListener('click',e=>{
+    const idx=e.target.dataset.rmdmgcart;
+    if(idx===undefined) return;
+    dmgCart.splice(Number(idx),1);
+    renderBatchCarts();
+  });
+}
+
 $('dmgAddBtn').onclick=()=>{
-  const pid=$('dmgProduct').value;
-  const qty=Math.floor(val($('dmgQty').value));
+  if(!dmgCart.length){
+    const pid=$('dmgProduct').value;
+    const qty=Math.floor(val($('dmgQty').value));
+    const prod=state.products.find(p=>p.id===pid);
+    if(prod && qty>0){
+      dmgCart.push({pid:prod.id,name:prod.name,qty});
+    }
+  }
+  if(!dmgCart.length){
+    alert('কমপক্ষে একটি ড্যামেজ পণ্য লিস্টে যোগ করুন');
+    return;
+  }
+
   const note=$('dmgNote').value.trim();
-  const prod=state.products.find(p=>p.id===pid);
-  if(!prod || qty<=0){alert('সঠিক পণ্য ও নষ্ট পরিমাণ লিখুন');return}
   const d=currentDate();
   const dayData=ensureDay(d);
-  dayData[pid].damage=val(dayData[pid].damage)+qty;
-  dayData[pid].closing=calc(dayData[pid]);
-  syncForwardFrom(d);
   if(!state.damages[d]) state.damages[d]=[];
-  state.damages[d].push({pid,name:prod.name,qty,note});
+
+  dmgCart.forEach(item=>{
+    if(!dayData[item.pid]) return;
+    dayData[item.pid].damage=val(dayData[item.pid].damage)+item.qty;
+    dayData[item.pid].closing=calc(dayData[item.pid]);
+    state.damages[d].push({pid:item.pid,name:item.name,qty:item.qty,note});
+  });
+
+  syncForwardFrom(d);
+  dmgCart=[];
   $('dmgQty').value='';
   $('dmgNote').value='';
+  renderBatchCarts();
   save();
   render(false);
 };
@@ -1756,7 +2435,6 @@ $('dmgLog').addEventListener('click',e=>{
   render(false);
 });
 
-// Due Ledger Events
 $('dueAddBtn').onclick=()=>{
   const memo=$('dueMemo').value.trim();
   const party=$('dueParty').value.trim();
@@ -1764,11 +2442,16 @@ $('dueAddBtn').onclick=()=>{
   const type=$('dueType').value;
   const amount=val($('dueAmount').value);
   const note=$('dueNote').value.trim();
+  const creditLimit=val($('dueCreditLimit').value);
   if(!party || amount<=0){
     alert('কাস্টমার/দোকানের নাম এবং সঠিক টাকার পরিমাণ লিখুন');
     return;
   }
   if(!Array.isArray(state.dues)) state.dues=[];
+  if(!state.creditLimits || typeof state.creditLimits!=='object') state.creditLimits={};
+  if(creditLimit>0){
+    state.creditLimits[party.toLowerCase()]=creditLimit;
+  }
   state.dues.push({
     id:'due_'+Date.now()+'_'+Math.floor(Math.random()*1000),
     date:currentDate(),
@@ -1782,6 +2465,7 @@ $('dueAddBtn').onclick=()=>{
   $('dueMemo').value='';
   $('dueAmount').value='';
   $('dueNote').value='';
+  $('dueCreditLimit').value='';
   save();
   render(false);
 };
@@ -1792,6 +2476,21 @@ $('partySummaryRows').addEventListener('click',e=>{
     $('dueParty').value=payParty;
     $('dueType').value='paid';
     $('dueAmount').focus();
+    return;
+  }
+  const limitParty=e.target.dataset.setlimit;
+  if(limitParty){
+    const key=limitParty.toLowerCase();
+    const cur=val((state.creditLimits||{})[key]);
+    const raw=prompt(`${limitParty}-এর Credit Limit (৳) লিখুন (বন্ধ করতে 0 দিন):`,String(cur||20000));
+    if(raw!==null){
+      const nextLim=Math.max(0,val(raw));
+      if(!state.creditLimits) state.creditLimits={};
+      if(nextLim>0) state.creditLimits[key]=nextLim;
+      else delete state.creditLimits[key];
+      save();
+      render(false);
+    }
     return;
   }
   const filterParty=e.target.dataset.filterparty;
@@ -1811,16 +2510,25 @@ $('txFilterLabel').addEventListener('click',e=>{
   }
 });
 
+function prefillPartialPayment(party, memo, sr, rem){
+  $('dueParty').value=party||'';
+  $('dueMemo').value=memo||'';
+  if(sr && [...$('dueSr').options].some(o=>o.value===sr)) $('dueSr').value=sr;
+  $('dueType').value='paid';
+  if(rem && val(rem)>0) $('dueAmount').value=Number(val(rem).toFixed(2));
+  $('dueAmount').focus();
+  $('dueAmount').select();
+}
+
 $('dueTxList').addEventListener('click',e=>{
   const payMemoParty=e.target.dataset.paymemo;
   if(payMemoParty){
-    const memoNo=e.target.dataset.memono || '';
-    const srName=e.target.dataset.sr || '';
-    $('dueParty').value=payMemoParty;
-    $('dueMemo').value=memoNo;
-    if(srName && [...$('dueSr').options].some(o=>o.value===srName)) $('dueSr').value=srName;
-    $('dueType').value='paid';
-    $('dueAmount').focus();
+    prefillPartialPayment(
+      payMemoParty,
+      e.target.dataset.memono || '',
+      e.target.dataset.sr || '',
+      e.target.dataset.rem || ''
+    );
     return;
   }
   const delId=e.target.dataset.deldue;
@@ -1842,7 +2550,6 @@ function setSrFilterValue(srVal){
 if($('dashSrFilter')) $('dashSrFilter').addEventListener('change',e=>setSrFilterValue(e.target.value));
 if($('ledgerSrFilter')) $('ledgerSrFilter').addEventListener('change',e=>setSrFilterValue(e.target.value));
 
-// Team Modal Events
 if($('openTeamBtnDash')) $('openTeamBtnDash').onclick=openTeamModal;
 if($('openTeamBtnSide')) $('openTeamBtnSide').onclick=openTeamModal;
 if($('openTeamBtnReport')) $('openTeamBtnReport').onclick=openTeamModal;
@@ -1939,45 +2646,54 @@ $('topAllBtn').onclick=()=>{
   render(false);
 };
 
+if($('rangeApplyBtn')) $('rangeApplyBtn').onclick=renderDateRangeReport;
+if($('rangeCsvBtn')){
+  $('rangeCsvBtn').onclick=()=>{
+    const fromD=$('rangeFrom').value || currentDate();
+    const toD=$('rangeTo').value || currentDate();
+    const res=computeDateRangeData(fromD,toD);
+    const team=getTeam();
+    const lines=[
+      ['DB_Point',team.dbPoint,'Manager',team.manager,'From',res.start,'To',res.end],
+      ['Product','Total_Primary','Total_Secondary','Total_Damage','Total_Sales','Total_Profit']
+    ];
+    res.rows.forEach(r=>{
+      lines.push([r.name,r.primary,r.secondary,r.damage,r.sales.toFixed(2),r.profit.toFixed(2)]);
+    });
+    const csv='﻿'+lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+    download(`range-report-${res.start}-to-${res.end}.csv`,csv,'text/csv;charset=utf-8');
+  };
+}
+
 $('printBtn').onclick=()=>window.print();
 $('printBtn2').onclick=()=>window.print();
 $('date').addEventListener('change',()=>render(false));
 
-function handleQueryChange(fromMemoBox=false){
-  const q=$('search').value.trim();
-  if(q && state.dues && state.dues.some(e=>e.memo && normMemo(e.memo).includes(normMemo(q)))){
-    if(!fromMemoBox && activePage!=='ledger') switchPage('ledger',false);
-    if(ledgerTxFilter==='day') setTxTab('all');
-  }
-  render(true);
+function handleLedgerSearchChange(){
+  if(ledgerTxFilter==='day') setTxTab('all');
+  renderDueLedger();
 }
 
-$('search').addEventListener('input',()=>handleQueryChange(false));
 if($('memoQuickFind')){
-  $('memoQuickFind').addEventListener('input',()=>{
-    $('search').value=$('memoQuickFind').value;
-    handleQueryChange(true);
-  });
+  $('memoQuickFind').addEventListener('input',handleLedgerSearchChange);
 }
 if($('memoClearBtn')){
   $('memoClearBtn').onclick=()=>{
-    $('search').value='';
     if($('memoQuickFind')) $('memoQuickFind').value='';
     selectedPartyFilter='';
-    render(false);
+    renderDueLedger();
   };
 }
 if($('memoMatchBox')){
   $('memoMatchBox').addEventListener('click',e=>{
     const payMemoParty=e.target.dataset.paymemo;
     if(payMemoParty){
-      const memoNo=e.target.dataset.memono || '';
-      const srName=e.target.dataset.sr || '';
-      $('dueParty').value=payMemoParty;
-      $('dueMemo').value=memoNo;
-      if(srName && [...$('dueSr').options].some(o=>o.value===srName)) $('dueSr').value=srName;
-      $('dueType').value='paid';
-      $('dueAmount').focus();
+      prefillPartialPayment(
+        payMemoParty,
+        e.target.dataset.memono || '',
+        e.target.dataset.sr || '',
+        e.target.dataset.rem || ''
+      );
     }
   });
 }
@@ -2032,6 +2748,7 @@ $('importFile').onchange=async e=>{
       if(!state.purchases) state.purchases={};
       if(!state.damages) state.damages={};
       if(!Array.isArray(state.dues)) state.dues=[];
+      if(!state.creditLimits || typeof state.creditLimits!=='object') state.creditLimits={};
       state.team=normalizeTeam(state.team);
       if(!state.activePage) state.activePage='dashboard';
       if(!state.topMode) state.topMode='day';
@@ -2057,7 +2774,7 @@ $('csv').onclick=()=>{
   const dayData=ensureDay(d);
   const team=getTeam();
   const lines=[
-    ['DB_Point',team.dbPoint,'Manager',team.manager,'SRs',team.srs.join(' / '),'Date',d],
+    ['DB_Point',team.dbPoint,'Manager',team.manager,'SRs',formatSerialList(team.srs),'Date',d],
     ['Product','DP','TP','Opening','Primary','Secondary','Damage','Closing','Closing_Value_DP','Total_Sales','Profit']
   ];
   state.products.forEach(p=>{
@@ -2076,7 +2793,7 @@ $('csv').onclick=()=>{
 $('dueCsv').onclick=()=>{
   const team=getTeam();
   const lines=[
-    ['DB_Point',team.dbPoint,'Manager',team.manager,'SRs',team.srs.join(' / ')],
+    ['DB_Point',team.dbPoint,'Manager',team.manager,'SRs',formatSerialList(team.srs)],
     ['Date','Memo_No','Party','SR','Type','Amount','Note']
   ];
   (state.dues||[]).forEach(item=>{
@@ -2111,7 +2828,6 @@ function download(name,data,type){
 
 if($('openDrawerBtn')) $('openDrawerBtn').onclick=()=>$('sidebar').classList.add('open');
 if($('closeDrawerBtn')) $('closeDrawerBtn').onclick=()=>$('sidebar').classList.remove('open');
-if($('sideAddProductBtn')) $('sideAddProductBtn').onclick=()=>$('add').click();
 if($('sideExportBtn')) $('sideExportBtn').onclick=()=>$('export').click();
 document.addEventListener('click',e=>{
   if(!e.target.closest('#sidebar') && !e.target.closest('#openDrawerBtn') && $('sidebar')){

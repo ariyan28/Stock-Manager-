@@ -28,16 +28,14 @@ jobs:
 
       - name: Apply App Icon
         run: |
-          # assets ফোল্ডারে logo.png থাকলে সেটি সব mipmap ফোল্ডারে কপি হবে
+          rm -rf "android/app/src/main/res/mipmap-*"
           if [ -f "android/app/src/main/assets/logo.png" ]; then
-            echo "custom logo found, applying icon..."
-            for dir in android/app/src/main/res/mipmap-*; do
-              mkdir -p "$dir"
-              cp "android/app/src/main/assets/logo.png" "$dir/ic_launcher.png"
-              cp "android/app/src/main/assets/logo.png" "$dir/ic_launcher_round.png"
+            for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+              target_dir="android/app/src/main/res/mipmap-$density"
+              mkdir -p "$target_dir"
+              cp "android/app/src/main/assets/logo.png" "$target_dir/ic_launcher.png"
+              cp "android/app/src/main/assets/logo.png" "$target_dir/ic_launcher_round.png"
             done
-          else
-            echo "custom logo not found in assets. using default icons."
           fi
 
       - name: Make Gradle Wrapper Executable
@@ -46,14 +44,13 @@ jobs:
           if [ -f "gradlew" ]; then
             chmod +x gradlew
           else
-            echo "gradlew not found, using system gradle or trying to generate wrapper"
             gradle wrapper
             chmod +x gradlew
           fi
 
       - name: Build Debug APK with Gradle
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon --info
+        run: ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
